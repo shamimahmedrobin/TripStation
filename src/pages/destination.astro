@@ -24,8 +24,8 @@ const dests = [
           <p class="muted" data-bn={dbn}>{den}</p>
           <p><span class="muted small" data-bn="শুরু মাত্র">From</span> <span class="price">{price}</span></p>
           <div class="actions">
-            <a class="btn small" href="/event" data-bn="ইভেন্টে যোগ দিন">Join an Event</a>
-            <a class="btn small ghost" href="/custom-tour" data-bn="কাস্টম ট্যুর">Custom Tour</a>
+            <a class="btn small" href={`${import.meta.env.BASE_URL}event`} data-bn="ইভেন্টে যোগ দিন">Join an Event</a>
+            <a class="btn small ghost" href={`${import.meta.env.BASE_URL}custom-tour`} data-bn="কাস্টম ট্যুর">Custom Tour</a>
           </div>
         </article>
       ))}

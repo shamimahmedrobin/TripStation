@@ -4,6 +4,7 @@
    For multi-device production sync, connect Supabase — see README + supabase/schema.sql. */
 (function () {
   'use strict';
+  var BASE = (document.body && document.body.dataset.base) || '/';
   var KEY = 'tripstation.v1';
   var lang = 'en'; // DEFAULT ALWAYS English on every load — never persisted.
 
@@ -95,7 +96,7 @@
       : st === 'completed' ? '<span class="badge done">' + L('Completed', 'সম্পন্ন') + '</span>'
       : '<span class="badge cancel">' + L('Cancelled', 'বাতিল') + '</span>';
     var cta = st === 'upcoming'
-      ? '<a class="btn small" href="/booking?type=event&event=' + encodeURIComponent(ev.id) + '">' + L('Book this tour', 'বুক করুন') + '</a>'
+      ? '<a class="btn small" href="' + BASE + 'booking?type=event&event=' + encodeURIComponent(ev.id) + '">' + L('Book this tour', 'বুক করুন') + '</a>'
       : '<span class="muted small">' + (st === 'completed' ? L('This tour has finished.', 'এই ট্যুর শেষ হয়েছে।') : L('This event was cancelled. Please contact us for a refund / new date.', 'এই ইভেন্ট বাতিল হয়েছে। রিফান্ড / নতুন তারিখের জন্য যোগাযোগ করুন।')) + '</span>';
     return '<article class="card event-card ' + st + '">' + badge +
       '<h3>' + esc(L(ev.title, ev.titleBn)) + '</h3>' +

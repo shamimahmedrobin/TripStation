@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 const { title, description, path = '/' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const u = (p) => base + p.replace(/^\//, '');
 const canonical = 'https://tripstation.bd' + (path === '/' ? '/' : path);
 const nav = [
   ['/', 'Home', 'হোম'], ['/event', 'Events', 'ইভেন্ট'], ['/flight', 'Flights', 'ফ্লাইট'],
@@ -34,11 +36,11 @@ const jsonLd = {
   <meta property="og:image" content="https://tripstation.bd/logo.webp" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#07306e" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon.png`} />
+  <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
-<body>
+<body data-base={base}>
   <a class="skip" href="#main">Skip to content</a>
   <div class="topbar"><div class="wrap">
     <span>📍 2nd Floor, Manru Shopping City, Chowhatta, Sylhet-3100</span>
@@ -47,18 +49,18 @@ const jsonLd = {
   </div></div>
   <header class="site">
     <div class="wrap nav">
-      <a class="brand" href="/">
-        <img src="/logo.webp" alt="Trip Station logo" width="52" height="52" onerror="this.style.display='none'" />
+      <a class="brand" href={import.meta.env.BASE_URL}>
+        <img src={`${import.meta.env.BASE_URL}logo.webp`} alt="Trip Station logo" width="52" height="52" onerror="this.style.display='none'" />
         <span>Trip <span style="color:var(--orange2)">Station</span><small>DREAM • PLAN • TRAVEL</small></span>
       </a>
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="navlinks" aria-label="Main">
         <button class="navclose" aria-label="Close menu">✕</button>
         {nav.map(([href, en, bn]) => (
-          <a href={href} aria-current={path === href ? 'page' : undefined} data-bn={bn}>{en}</a>
+          <a href={`${import.meta.env.BASE_URL}${href.slice(1)}`} aria-current={path === href ? 'page' : undefined} data-bn={bn}>{en}</a>
         ))}
         <button class="langbtn" type="button" aria-pressed="false" aria-label="Switch language / ভাষা বদলান">বাংলা</button>
-        <a class="btn small" href="/booking" data-bn="বুকিং করুন">Book Now</a>
+        <a class="btn small" href={`${import.meta.env.BASE_URL}booking`} data-bn="বুকিং করুন">Book Now</a>
       </nav>
     </div>
   </header>
@@ -67,26 +69,27 @@ const jsonLd = {
   <footer class="site">
     <div class="wrap cols">
       <div>
-        <img src="/logo.webp" alt="Trip Station" width="84" height="84" style="border-radius:16px;background:#fff" loading="lazy" onerror="this.style.display='none'" />
+        <img src={`${import.meta.env.BASE_URL}logo.webp`} alt="Trip Station" width="84" height="84" style="border-radius:16px;background:#fff" loading="lazy" onerror="this.style.display='none'" />
         <h3>Trip Station</h3>
         <p data-bn="এক স্টেশন, অসংখ্য গন্তব্য। সিলেট থেকে সারাদেশে ভ্রমণ, ফ্লাইট, হোটেল, বাস ও গাড়ি বুকিং।">One Station, Endless Destinations. Tours, flights, hotels, bus and car booking from Sylhet to all over Bangladesh.</p>
         <p><strong>DREAM • PLAN • TRAVEL</strong></p>
       </div>
       <nav aria-label="Services">
         <h3 data-bn="সেবাসমূহ">Services</h3>
-        <a href="/flight" data-bn="ফ্লাইট বুকিং">Flight Booking</a>
-        <a href="/hotel" data-bn="হোটেল বুকিং">Hotel Booking</a>
-        <a href="/bus" data-bn="বাস বুকিং">Bus Booking</a>
-        <a href="/car" data-bn="গাড়ি ভাড়া">Car Rental</a>
-        <a href="/custom-tour" data-bn="কর্পোরেট / কাস্টম ট্যুর">Corporate / Custom Tour</a>
+        <a href={`${import.meta.env.BASE_URL}flight`} data-bn="ফ্লাইট বুকিং">Flight Booking</a>
+        <a href={`${import.meta.env.BASE_URL}hotel`} data-bn="হোটেল বুকিং">Hotel Booking</a>
+        <a href={`${import.meta.env.BASE_URL}bus`} data-bn="বাস বুকিং">Bus Booking</a>
+        <a href={`${import.meta.env.BASE_URL}car`} data-bn="গাড়ি ভাড়া">Car Rental</a>
+        <a href={`${import.meta.env.BASE_URL}custom-tour`} data-bn="কর্পোরেট / কাস্টম ট্যুর">Corporate / Custom Tour</a>
       </nav>
       <nav aria-label="Explore">
         <h3 data-bn="ঘুরে দেখুন">Explore</h3>
-        <a href="/event" data-bn="আসন্ন ইভেন্ট">Upcoming Events</a>
-        <a href="/destination" data-bn="গন্তব্যসমূহ">Destinations</a>
-        <a href="/booking" data-bn="বুকিং যাচাই">Track Booking</a>
-        <a href="/employee" data-bn="কর্মী যাচাই">Verify Employee</a>
-        <a href="/about" data-bn="আমাদের সম্পর্কে">About Us</a>
+        <a href={`${import.meta.env.BASE_URL}event`} data-bn="আসন্ন ইভেন্ট">Upcoming Events</a>
+        <a href={`${import.meta.env.BASE_URL}destination`} data-bn="গন্তব্যসমূহ">Destinations</a>
+        <a href={`${import.meta.env.BASE_URL}booking`} data-bn="বুকিং যাচাই">Track Booking</a>
+        <a href={`${import.meta.env.BASE_URL}employee`} data-bn="কর্মী যাচাই">Verify Employee</a>
+        <a href={`${import.meta.env.BASE_URL}about`} data-bn="আমাদের সম্পর্কে">About Us</a>
+        <a href={`${import.meta.env.BASE_URL}admin`} data-bn="অ্যাডমিন প্যানেল">Admin Panel</a>
       </nav>
       <div>
         <h3 data-bn="যোগাযোগ">Contact</h3>
@@ -98,10 +101,10 @@ const jsonLd = {
     </div>
     <div class="wrap footbar">
       <span>© {new Date().getFullYear()} Trip Station. <span data-bn="সর্বস্বত্ব সংরক্ষিত।">All rights reserved.</span></span>
-      <a href="/admin" style="color:#8fb8e8">Admin</a>
+      <a class="btn small" href={`${import.meta.env.BASE_URL}admin`} data-bn="🔐 অ্যাডমিন প্যানেল">🔐 Admin Panel</a>
     </div>
   </footer>
   <a class="wa-float" href="https://wa.me/8801805048402" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>
-  <script src="/assets/app.js" defer></script>
+  <script src={`${import.meta.env.BASE_URL}assets/app.js`} defer></script>
 </body>
 </html>

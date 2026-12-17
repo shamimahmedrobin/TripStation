@@ -1,6 +1,9 @@
 # Trip Station — tripstation.bd
 
 Ultra-modern, super-fast website for **Trip Station** (Sylhet travel agency).
+
+**Live:** https://shamimahmedrobin.github.io/TripStation/  
+**Admin Panel:** footer-এর **Admin Panel** বাটনে ক্লিক করলেই যাওয়া যাবে (আপাতত লগইন ছাড়া; Supabase সিংক + অ্যাডমিন লগইন পরে যোগ হবে)।
 **One Station, Endless Destinations** — DREAM • PLAN • TRAVEL.
 
 ## Stack (chosen for speed)

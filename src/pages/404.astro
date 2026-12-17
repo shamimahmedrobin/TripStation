@@ -6,6 +6,6 @@ import Layout from '../layouts/Layout.astro';
     <div style="font-size:4rem">🧭</div>
     <h1 data-bn="পেজটি পাওয়া যায়নি">Page Not Found</h1>
     <p class="muted" data-bn="আপনি হয়তো ভুল ঠিকানায় এসেছেন। হোমপেজ থেকে আবার শুরু করুন।">You may have taken a wrong turn. Start again from the homepage.</p>
-    <p style="margin-top:1.2rem"><a class="btn" href="/" data-bn="হোমপেজে যান">Go to Homepage</a> <a class="btn ghost" href="/event" data-bn="ইভেন্ট দেখুন">See Events</a></p>
+    <p style="margin-top:1.2rem"><a class="btn" href={import.meta.env.BASE_URL} data-bn="হোমপেজে যান">Go to Homepage</a> <a class="btn ghost" href={`${import.meta.env.BASE_URL}event`} data-bn="ইভেন্ট দেখুন">See Events</a></p>
   </div></section>
 </Layout>

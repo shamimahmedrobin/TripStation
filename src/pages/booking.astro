@@ -13,7 +13,7 @@ const types = [
     textBn="নিচে আসন্ন ট্যুর ইভেন্ট বুক করুন, অথবা রেফারেন্স (যেমন TS-ABC123) বা মোবাইল নম্বর দিয়ে আগের বুকিং দেখুন।" />
   <section class="block"><div class="wrap">
     <div class="tabs" role="tablist" aria-label="Booking types">
-      {types.map(([href, en, bn]) => <a class="btn ghost small" href={href} data-bn={bn}>{en}</a>)}
+      {types.map(([href, en, bn]) => <a class="btn ghost small" href={`${import.meta.env.BASE_URL}${href.slice(1)}`} data-bn={bn}>{en}</a>)}
     </div>
     <div class="grid c2" style="align-items:start">
       <div>

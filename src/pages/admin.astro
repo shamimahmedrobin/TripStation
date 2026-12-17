@@ -12,7 +12,7 @@ import Layout from '../layouts/Layout.astro';
         <button data-panel-btn="events" aria-selected="false">📅 Events</button>
         <button data-panel-btn="employees" aria-selected="false">🪪 Employees</button>
         <button data-panel-btn="settings" aria-selected="false">🛠️ Data &amp; Sync</button>
-        <p style="margin-top:1.4rem"><a href="/" style="color:#ffb26b;font-weight:800">← View Website</a></p>
+        <p style="margin-top:1.4rem"><a href={import.meta.env.BASE_URL} style="color:#ffb26b;font-weight:800">← View Website</a></p>
       </aside>
       <div class="admin-main">
         <button class="btn ghost small admin-burger" type="button">☰ Menu</button>

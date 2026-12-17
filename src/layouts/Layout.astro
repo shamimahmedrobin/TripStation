@@ -54,9 +54,24 @@ const jsonLd = {
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="navlinks" aria-label="Main">
         <div class="drawer-head"><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="" width="44" height="44" onerror="this.style.display='none'" /><span>Trip <span style="color:var(--orange2)">Station</span><small>DREAM • PLAN • TRAVEL</small></span><button class="navclose" aria-label="Close menu">✕</button></div>
-        {nav.map(([href, en, bn]) => (
-          <a href={`${import.meta.env.BASE_URL}${href.slice(1)}`} aria-current={path === href ? 'page' : undefined} data-bn={bn}>{en}</a>
-        ))}
+        <a href={import.meta.env.BASE_URL} aria-current={path === '/' ? 'page' : undefined} data-bn="হোম">Home</a>
+        <a href={`${import.meta.env.BASE_URL}event`} aria-current={path === '/event' ? 'page' : undefined} data-bn="ইভেন্ট">Events</a>
+        <div class="has-sub">
+          <a href={`${import.meta.env.BASE_URL}booking`} aria-current={path === '/booking' ? 'page' : undefined}><span data-bn="বুকিং">Booking</span></a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Booking submenu">▾</button>
+          <div class="submenu">
+            <a href={`${import.meta.env.BASE_URL}flight`} data-bn="✈️ ফ্লাইট বুকিং">✈️ Flight Booking</a>
+            <a href={`${import.meta.env.BASE_URL}hotel`} data-bn="🏨 হোটেল বুকিং">🏨 Hotel Booking</a>
+            <a href={`${import.meta.env.BASE_URL}bus`} data-bn="🚌 বাস বুকিং">🚌 Bus Booking</a>
+            <a href={`${import.meta.env.BASE_URL}car`} data-bn="🚗 গাড়ি ভাড়া">🚗 Car Rental</a>
+            <a href={`${import.meta.env.BASE_URL}custom-tour`} data-bn="🏢 কর্পোরেট / কাস্টম ট্যুর">🏢 Corporate / Custom Tour</a>
+            <a href={`${import.meta.env.BASE_URL}booking`} data-bn="🎟️ ইভেন্ট বুকিং ও ট্র্যাকিং">🎟️ Event Booking &amp; Tracking</a>
+          </div>
+        </div>
+        <a href={`${import.meta.env.BASE_URL}destination`} aria-current={path === '/destination' ? 'page' : undefined} data-bn="গন্তব্য">Destinations</a>
+        <a href={`${import.meta.env.BASE_URL}employee`} aria-current={path === '/employee' ? 'page' : undefined} data-bn="কর্মী যাচাই">Verify Employee</a>
+        <a href={`${import.meta.env.BASE_URL}about`} aria-current={path === '/about' ? 'page' : undefined} data-bn="আমাদের সম্পর্কে">About</a>
+        <a href={`${import.meta.env.BASE_URL}contact`} aria-current={path === '/contact' ? 'page' : undefined} data-bn="যোগাযোগ">Contact</a>
         <button class="langbtn" type="button" aria-pressed="false" aria-label="Switch language / ভাষা বদলান">বাংলা</button>
       </nav>
     </div>
@@ -111,6 +126,6 @@ const jsonLd = {
   </footer>
   </>)}
   {!admin && <a class="wa-float" href="https://wa.me/8801805048402" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>}
-  <script src={`${import.meta.env.BASE_URL}assets/app.js?v=3`} defer></script>
+  <script src={`${import.meta.env.BASE_URL}assets/app.js?v=4`} defer></script>
 </body>
 </html>

@@ -97,6 +97,12 @@
   });
   if (scrim) scrim.addEventListener('click', closeNav);
   document.querySelectorAll('.navclose,.navlinks a').forEach(function (el) { el.addEventListener('click', closeNav); });
+  document.querySelectorAll('.sub-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('.has-sub'); var open = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 
   function bookedSeats(eventId) {
     return db.bookings.filter(function (b) { return b.status !== 'cancelled' && b.details && b.details.eventId === eventId; })

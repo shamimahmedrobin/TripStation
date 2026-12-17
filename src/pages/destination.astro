@@ -2,12 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 const dests = [
-  ['Jaflong','জাফলং','Where the Piyain river flows down from the Meghalaya hills — stone boats, hanging bridge and the famous Zero Point. Best: monsoon & winter.','মেঘালয়ের পাহাড় থেকে নেমে আসা পিয়াইন নদী — পাথরের নৌকা, ঝুলন্ত ব্রিজ আর বিখ্যাত জিরো পয়েন্ট। সেরা সময়: বর্ষা ও শীত।','৳2,499'],
-  ['Sada Pathor','সাদা পাথর','A vast riverbed of white stones with crystal-clear water at Bholaganj. Boat ride included in our tours.','ভোলাগঞ্জে সাদা পাথরের বিশাল নদীতীর আর স্বচ্ছ পানি। আমাদের ট্যুরে নৌকা ভ্রমণ অন্তর্ভুক্ত।','৳2,499'],
-  ['Sreemangal','শ্রীমঙ্গল','The tea capital of Bangladesh — rolling tea gardens, Lawachara rainforest and the famous seven-layer tea.','বাংলাদেশের চায়ের রাজধানী — সবুজ চা বাগান, লাউয়াছড়া বন আর বিখ্যাত সাত রঙের চা।','৳2,999'],
-  ['Ratargul','রাতারগুল','The only freshwater swamp forest in Bangladesh — boat silently between half-submerged trees.','বাংলাদেশের একমাত্র জলাবন — অর্ধডুবন্ত গাছের মাঝে নীরব নৌকা ভ্রমণ।','৳2,799'],
-  ['Lalakhal','লালাখাল','Emerald-green river water between tea estates, near the India border. Perfect for swimming and photos.','চা বাগানের মাঝে পান্না-সবুজ নদী, ভারত সীমান্তের কাছে। সাঁতার ও ছবির জন্য সেরা।','৳2,799'],
-  ['Shapla Bil','শাপলা বিল','At dawn the whole lake turns red with water lilies — one of Sylhet\u2019s most magical sunrises.','ভোরে পুরো বিল লাল শাপলায় রঙিন হয়ে ওঠে — সিলেটের সবচেয়ে জাদুকরী সূর্যোদয়গুলোর একটি।','৳1,499'],
+  ['Jaflong','jaflong','জাফলং','Where the Piyain river flows down from the Meghalaya hills — stone boats, hanging bridge and the famous Zero Point. Best: monsoon & winter.','মেঘালয়ের পাহাড় থেকে নেমে আসা পিয়াইন নদী — পাথরের নৌকা, ঝুলন্ত ব্রিজ আর বিখ্যাত জিরো পয়েন্ট। সেরা সময়: বর্ষা ও শীত।','৳2,499'],
+  ['Sada Pathor','sada-pathor','সাদা পাথর','A vast riverbed of white stones with crystal-clear water at Bholaganj. Boat ride included in our tours.','ভোলাগঞ্জে সাদা পাথরের বিশাল নদীতীর আর স্বচ্ছ পানি। আমাদের ট্যুরে নৌকা ভ্রমণ অন্তর্ভুক্ত।','৳2,499'],
+  ['Sreemangal','sreemangal','শ্রীমঙ্গল','The tea capital of Bangladesh — rolling tea gardens, Lawachara rainforest and the famous seven-layer tea.','বাংলাদেশের চায়ের রাজধানী — সবুজ চা বাগান, লাউয়াছড়া বন আর বিখ্যাত সাত রঙের চা।','৳2,999'],
+  ['Ratargul','ratargul','রাতারগুল','The only freshwater swamp forest in Bangladesh — boat silently between half-submerged trees.','বাংলাদেশের একমাত্র জলাবন — অর্ধডুবন্ত গাছের মাঝে নীরব নৌকা ভ্রমণ।','৳2,799'],
+  ['Lalakhal','lalakhal','লালাখাল','Emerald-green river water between tea estates, near the India border. Perfect for swimming and photos.','চা বাগানের মাঝে পান্না-সবুজ নদী, ভারত সীমান্তের কাছে। সাঁতার ও ছবির জন্য সেরা।','৳2,799'],
+  ['Shapla Bil','shapla-bil','শাপলা বিল','At dawn the whole lake turns red with water lilies — one of Sylhet\u2019s most magical sunrises.','ভোরে পুরো বিল লাল শাপলায় রঙিন হয়ে ওঠে — সিলেটের সবচেয়ে জাদুকরী সূর্যোদয়গুলোর একটি।','৳1,499'],
   ["Cox's Bazar",'কক্সবাজার','120 km of unbroken sandy beach — the longest natural sea beach in the world. Marine Drive, Himchari, Inani.','১২০ কিমি অবিচ্ছিন্ন বালুকাবেলা — বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্র সৈকত। মেরিন ড্রাইভ, হিমছড়ি, ইনানী।','৳8,999'],
 ];
 ---
@@ -17,14 +17,15 @@ const dests = [
     textBn="সিলেট থেকে আমাদের সবচেয়ে প্রিয় গন্তব্যগুলো — গ্রুপ ইভেন্টে যোগ দিন অথবা যেকোনো জায়গায় কাস্টম ট্যুর বুক করুন।" />
   <section class="block"><div class="wrap">
     <div class="grid c3">
-      {dests.map(([en, bn, den, dbn, price]) => (
+      {dests.map(([en, slug, bn, den, dbn, price]) => (
         <article class="card">
           <p class="eyebrow">📍 Sylhet region</p>
           <h3 data-bn={bn}>{en}</h3>
           <p class="muted" data-bn={dbn}>{den}</p>
           <p><span class="muted small" data-bn="শুরু মাত্র">From</span> <span class="price">{price}</span></p>
           <div class="actions">
-            <a class="btn small" href={`${import.meta.env.BASE_URL}event`} data-bn="ইভেন্টে যোগ দিন">Join an Event</a>
+            <a class="btn small" href={`${import.meta.env.BASE_URL}explore/${slug}`} data-bn="বিস্তারিত দেখুন">Explore</a>
+            <a class="btn small ghost" href={`${import.meta.env.BASE_URL}event`} data-bn="ইভেন্টে যোগ দিন">Join an Event</a>
             <a class="btn small ghost" href={`${import.meta.env.BASE_URL}custom-tour`} data-bn="কাস্টম ট্যুর">Custom Tour</a>
           </div>
         </article>

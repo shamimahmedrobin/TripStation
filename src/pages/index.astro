@@ -9,19 +9,23 @@ const services = [
   ['🎟️','/event','Tour Events','ট্যুর ইভেন্ট','Join our scheduled group tours — Jaflong, Ratargul, Sreemangal, Cox\u2019s Bazar and more.','আমাদের নির্ধারিত গ্রুপ ট্যুরে যোগ দিন — জাফলং, রাতারগুল, শ্রীমঙ্গল, কক্সবাজারসহ আরও অনেক।'],
 ];
 const dests = [
-  ['Jaflong','জাফলং','Piyain river & stone hills at the foot of Meghalaya.','মেঘালয়ের পাদদেশে পিয়াইন নদী ও পাথরের পাহাড়।'],
-  ['Sada Pathor','সাদা পাথর','A riverbed of white stones and crystal water.','সাদা পাথর আর স্বচ্ছ পানির নদীতীর।'],
-  ['Sreemangal','শ্রীমঙ্গল','The tea capital — endless green tea gardens.','চায়ের রাজধানী — অন্তহীন সবুজ চা বাগান।'],
-  ['Ratargul','রাতারগুল','Bangladesh\u2019s only freshwater swamp forest.','বাংলাদেশের একমাত্র জলাবন।'],
-  ['Lalakhal','লালাখাল','Emerald-green river between tea estates.','চা বাগানের মাঝে পান্না-সবুজ নদী।'],
-  ['Shapla Bil','শাপলা বিল','A lake covered in red water lilies at dawn.','ভোরে লাল শাপলায় ঢাকা বিল।'],
+  ['Jaflong','jaflong','জাফলং','Piyain river & stone hills at the foot of Meghalaya.','মেঘালয়ের পাদদেশে পিয়াইন নদী ও পাথরের পাহাড়।'],
+  ['Sada Pathor','sada-pathor','সাদা পাথর','A riverbed of white stones and crystal water.','সাদা পাথর আর স্বচ্ছ পানির নদীতীর।'],
+  ['Sreemangal','sreemangal','শ্রীমঙ্গল','The tea capital — endless green tea gardens.','চায়ের রাজধানী — অন্তহীন সবুজ চা বাগান।'],
+  ['Ratargul','ratargul','রাতারগুল','Bangladesh\u2019s only freshwater swamp forest.','বাংলাদেশের একমাত্র জলাবন।'],
+  ['Lalakhal','lalakhal','লালাখাল','Emerald-green river between tea estates.','চা বাগানের মাঝে পান্না-সবুজ নদী।'],
+  ['Shapla Bil','shapla-bil','শাপলা বিল','A lake covered in red water lilies at dawn.','ভোরে লাল শাপলায় ঢাকা বিল।'],
   ["Cox's Bazar",'কক্সবাজার','The world\u2019s longest natural sea beach.','বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্র সৈকত।'],
 ];
 ---
 <Layout title="Dream • Plan • Travel" description="Trip Station Sylhet — tour events, flight, hotel, bus and car booking, corporate custom tours to Jaflong, Sreemangal, Ratargul, Cox's Bazar. One Station, Endless Destinations." path="/">
   <section class="hero">
     <div class="hero-photo" aria-hidden="true">
-      <img src={`${import.meta.env.BASE_URL}hero-tea-garden.webp`} srcset={`${import.meta.env.BASE_URL}hero-tea-garden-mobile.webp 900w, ${import.meta.env.BASE_URL}hero-tea-garden.webp 1600w`} sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
+      <picture>
+        <source media="(max-width:640px)" srcset={`${import.meta.env.BASE_URL}hero-tea-garden-mobile.webp`} />
+        <source media="(max-width:1100px)" srcset={`${import.meta.env.BASE_URL}hero-tea-garden-tablet.webp`} />
+        <img src={`${import.meta.env.BASE_URL}hero-tea-garden.webp`} alt="Sylhet tea garden" width="1920" height="1080" fetchpriority="high" decoding="async" />
+      </picture>
       <div class="hero-shade"></div>
     </div>
     <div class="wrap hero-inner">
@@ -66,8 +70,8 @@ const dests = [
     <p class="eyebrow" data-bn="গন্তব্য">Destinations</p>
     <h2 data-bn="যেখানে যেতে মন চায়">Places you'll love</h2>
     <div class="grid c3" style="margin-top:1.4rem">
-      {dests.map(([en, bn, den, dbn]) => (
-        <article class="dest"><h3 data-bn={bn}>{en}</h3><p data-bn={dbn}>{den}</p><a href={`${import.meta.env.BASE_URL}destination`} data-bn="বিস্তারিত →">Explore →</a></article>
+      {dests.map(([en, slug, bn, den, dbn]) => (
+        <article class="dest"><h3 data-bn={bn}>{en}</h3><p data-bn={dbn}>{den}</p><a href={`${import.meta.env.BASE_URL}explore/${slug}`} data-bn="বিস্তারিত →">Explore →</a></article>
       ))}
       <article class="dest"><h3 data-bn="আপনার পছন্দের জায়গা?">Your own place?</h3><p data-bn="কাস্টম ট্যুরে যেকোনো গন্তব্য বেছে নিন।">Pick any destination with a custom tour.</p><a href={`${import.meta.env.BASE_URL}custom-tour`} data-bn="কাস্টম ট্যুর →">Custom Tour →</a></article>
     </div>

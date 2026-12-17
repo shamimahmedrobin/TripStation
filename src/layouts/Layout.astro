@@ -51,12 +51,11 @@ const jsonLd = {
       </a>
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="navlinks" aria-label="Main">
-        <button class="navclose" aria-label="Close menu">✕</button>
+        <div class="drawer-head"><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="" width="44" height="44" onerror="this.style.display='none'" /><span>Trip <span style="color:var(--orange2)">Station</span><small>DREAM • PLAN • TRAVEL</small></span><button class="navclose" aria-label="Close menu">✕</button></div>
         {nav.map(([href, en, bn]) => (
           <a href={`${import.meta.env.BASE_URL}${href.slice(1)}`} aria-current={path === href ? 'page' : undefined} data-bn={bn}>{en}</a>
         ))}
         <button class="langbtn" type="button" aria-pressed="false" aria-label="Switch language / ভাষা বদলান">বাংলা</button>
-        <a class="btn small" href={`${import.meta.env.BASE_URL}booking`} data-bn="বুকিং করুন">Book Now</a>
       </nav>
     </div>
   </header>

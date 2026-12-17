@@ -1,0 +1,75 @@
+---
+import Layout from '../../layouts/Layout.astro';
+export function getStaticPaths() {
+  const places = [
+    { slug:'jaflong', en:'Jaflong', bn:'জাফলং', emoji:'🏞️', price:'৳2,499', dist:'55 km from Sylhet', distBn:'সিলেট থেকে ৫৫ কিমি', time:'Monsoon & winter', timeBn:'বর্ষা ও শীত', dur:'Day tour', durBn:'ডে ট্যুর', grad:'linear-gradient(120deg,#07306e,#0b7de0)',
+      den:'Where the crystal Piyain river flows down from the Meghalaya hills of India — stone boats, the hanging bridge and the famous Zero Point border. On a clear day the hills feel close enough to touch.',
+      dbn:'মেঘালয়ের পাহাড় থেকে নেমে আসা স্বচ্ছ পিয়াইন নদী — পাথরের নৌকা, ঝুলন্ত ব্রিজ আর বিখ্যাত জিরো পয়েন্ট সীমান্ত। পরিষ্কার দিনে পাহাড় যেন হাতের নাগালে।',
+      hen:['Zero Point & India border view','Piyain river boat ride','Stone collection boats & hanging bridge','Khasia village walk'], hbn:['জিরো পয়েন্ট ও ভারত সীমান্তের দৃশ্য','পিয়াইন নদীতে নৌকা ভ্রমণ','পাথর তোলার নৌকা ও ঝুলন্ত ব্রিজ','খাসিয়া গ্রামে হাঁটা'] },
+    { slug:'sada-pathor', en:'Sada Pathor', bn:'সাদা পাথর', emoji:'🤍', price:'৳2,499', dist:'42 km from Sylhet', distBn:'সিলেট থেকে ৪২ কিমি', time:'Winter (clear water)', timeBn:'শীত (স্বচ্ছ পানি)', dur:'Day tour', durBn:'ডে ট্যুর', grad:'linear-gradient(120deg,#0b7de0,#38b6c9)',
+      den:'A vast riverbed of white stones at Bholaganj, where the Dhalai river runs crystal-clear between the stones. Swim, sit on the white stones and watch clouds roll over the Meghalaya hills.',
+      dbn:'ভোলাগঞ্জে সাদা পাথরের বিশাল নদীতীর, পাথরের ফাঁকে ফাঁকে স্বচ্ছ ধলাই নদী। সাঁতার কাটুন, সাদা পাথরে বসুন, মেঘালয়ের পাহাড়ে মেঘের খেলা দেখুন।',
+      hen:['White stone riverbed','Crystal-clear Dhalai river','Boat ride from Bholaganj ghat','Meghalaya hill views'], hbn:['সাদা পাথরের নদীতীর','স্বচ্ছ ধলাই নদী','ভোলাগঞ্জ ঘাট থেকে নৌকা ভ্রমণ','মেঘালয় পাহাড়ের দৃশ্য'] },
+    { slug:'sreemangal', en:'Sreemangal', bn:'শ্রীমঙ্গল', emoji:'🍃', price:'৳2,999', dist:'85 km from Sylhet', distBn:'সিলেট থেকে ৮৫ কিমি', time:'All year', timeBn:'সারা বছর', dur:'Day tour / overnight', durBn:'ডে ট্যুর / রাত্রিযাপন', grad:'linear-gradient(120deg,#0b5d2e,#2f9e57)',
+      den:'The tea capital of Bangladesh — endless rolling tea gardens, the Lawachara rainforest, Madhabpur Lake and the famous seven-layer tea. The greenest day trip from Sylhet.',
+      dbn:'বাংলাদেশের চায়ের রাজধানী — অন্তহীন সবুজ চা বাগান, লাউয়াছড়া বন, মাধবপুর লেক আর বিখ্যাত সাত রঙের চা। সিলেট থেকে সবচেয়ে সবুজ ডে ট্রিপ।',
+      hen:['Rolling tea gardens','Lawachara rainforest','Seven-layer tea','Madhabpur Lake & rubber garden'], hbn:['সবুজ চা বাগান','লাউয়াছড়া বন','সাত রঙের চা','মাধবপুর লেক ও রাবার বাগান'] },
+    { slug:'ratargul', en:'Ratargul', bn:'রাতারগুল', emoji:'🌳', price:'৳2,799', dist:'26 km from Sylhet', distBn:'সিলেট থেকে ২৬ কিমি', time:'Monsoon (Jun–Oct)', timeBn:'বর্ষা (জুন–অক্টোবর)', dur:'Half / day tour', durBn:'হাফ / ডে ট্যুর', grad:'linear-gradient(120deg,#064e3b,#0e9f6e)',
+      den:'The only freshwater swamp forest in Bangladesh. In monsoon the forest floods and small boats glide silently between half-submerged trees — a truly magical, quiet world.',
+      dbn:'বাংলাদেশের একমাত্র জলাবন। বর্ষায় বন ডুবে যায়, ছোট নৌকা নীরবে ভেসে চলে অর্ধডুবন্ত গাছের মাঝে — এক জাদুকরী নীরব জগৎ।',
+      hen:['Boat through flooded forest','Watchtower panoramic view','Birds & rare trees','Combine with Lalakhal'], hbn:['ডুবন্ত বনের মাঝে নৌকা','ওয়াচটাওয়ার থেকে প্যানারোমিক দৃশ্য','পাখি ও দুর্লভ গাছ','লালাখালের সাথে একসাথে'] },
+    { slug:'lalakhal', en:'Lalakhal', bn:'লালাখাল', emoji:'💚', price:'৳2,799', dist:'35 km from Sylhet', distBn:'সিলেট থেকে ৩৫ কিমি', time:'Winter & monsoon', timeBn:'শীত ও বর্ষা', dur:'Day tour', durBn:'ডে ট্যুর', grad:'linear-gradient(120deg,#065f46,#14b8a6)',
+      den:'Emerald-green river water flowing between tea estates near the India border. Boat to the Zero Point, swim in the green water and take the most colourful photos of your Sylhet trip.',
+      dbn:'চা বাগানের মাঝ দিয়ে বয়ে যাওয়া পান্না-সবুজ নদী, ভারত সীমান্তের কাছে। নৌকায় জিরো পয়েন্ট, সবুজ পানিতে সাঁতার আর সিলেট ভ্রমণের সবচেয়ে রঙিন ছবি।',
+      hen:['Emerald-green river','Boat to Zero Point','Swimming spot','Tea estate views'], hbn:['পান্না-সবুজ নদী','নৌকায় জিরো পয়েন্ট','সাঁতারের জায়গা','চা বাগানের দৃশ্য'] },
+    { slug:'shapla-bil', en:'Shapla Bil', bn:'শাপলা বিল', emoji:'🪷', price:'৳1,499', dist:'Near Jaintapur, Sylhet', distBn:'জৈন্তাপুরের কাছে, সিলেট', time:'Aug–Nov, at dawn', timeBn:'আগস্ট–নভেম্বর, ভোরে', dur:'Sunrise trip', durBn:'সূর্যোদয় ট্রিপ', grad:'linear-gradient(120deg,#7c2d5e,#e05299)',
+      den:'At dawn the whole lake turns red and pink with thousands of water lilies. A quiet boat ride over the Shapla Bil at sunrise is one of Sylhet\u2019s most magical experiences.',
+      dbn:'ভোরে হাজারো শাপলায় পুরো বিল লাল-গোলাপি হয়ে ওঠে। সূর্যোদয়ে শাপলা বিলে নীরব নৌকা ভ্রমণ সিলেটের সবচেয়ে জাদুকরী অভিজ্ঞতাগুলোর একটি।',
+      hen:['Thousands of red water lilies','Sunrise boat ride','Bird watching','Combine with Jaflong'], hbn:['হাজারো লাল শাপলা','সূর্যোদয়ে নৌকা ভ্রমণ','পাখি দেখা','জাফলংয়ের সাথে একসাথে'] },
+    { slug:'coxs-bazar', en:"Cox's Bazar", bn:'কক্সবাজার', emoji:'🏖️', price:'৳8,999', dist:'Flight / bus from Sylhet', distBn:'সিলেট থেকে ফ্লাইট / বাস', time:'Oct–Mar', timeBn:'অক্টোবর–মার্চ', dur:'3 days / 2 nights', durBn:'৩ দিন / ২ রাত', grad:'linear-gradient(120deg,#07306e,#f97316)',
+      den:'120 km of unbroken sandy beach — the longest natural sea beach in the world. Marine Drive, Himchari, Inani and sunset over the Bay of Bengal, with hotel and breakfast included in our package.',
+      dbn:'১২০ কিমি অবিচ্ছিন্ন বালুকাবেলা — বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্র সৈকত। মেরিন ড্রাইভ, হিমছড়ি, ইনানী আর বঙ্গোপসাগরে সূর্যাস্ত, প্যাকেজে হোটেল ও নাস্তাসহ।',
+      hen:['World\u2019s longest sea beach','Marine Drive & Himchari','Inani coral beach','Hotel + breakfast package'], hbn:['বিশ্বের দীর্ঘতম সমুদ্র সৈকত','মেরিন ড্রাইভ ও হিমছড়ি','ইনানী প্রবাল সৈকত','হোটেল + নাস্তা প্যাকেজ'] },
+  ];
+  return places.map((place) => ({ params: { slug: place.slug }, props: { place, places } }));
+}
+const { place, places } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<Layout title={place.en} description={`${place.en} tour from Sylhet with Trip Station — ${place.den}`} path={`/explore/${place.slug}`}>
+  <section class="explore-hero" style={`background:${place.grad}`}>
+    {place.slug === 'sreemangal' && <img class="explore-hero-img" src={`${base}hero-tea-garden.webp`} alt="" fetchpriority="high" />}
+    <div class="wrap">
+      <p class="crumb"><a href={`${base}destination`} data-bn="গন্তব্য">Destinations</a> / <span data-bn={place.bn}>{place.en}</span></p>
+      <h1>{place.emoji} <span data-bn={place.bn}>{place.en}</span></h1>
+      <p class="lead" data-bn={place.dbn}>{place.den}</p>
+      <div class="hero-cta">
+        <a class="btn" href={`${base}event`} data-bn="ইভেন্টে যোগ দিন">Join an Event</a>
+        <a class="btn ghost" href={`${base}custom-tour`} data-bn="কাস্টম ট্যুর বুক করুন">Book a Custom Tour</a>
+      </div>
+    </div>
+  </section>
+  <section class="block"><div class="wrap">
+    <div class="grid c4">
+      <article class="card"><p class="eyebrow" data-bn="শুরু মাত্র">From</p><p class="price">{place.price}</p><p class="muted small" data-bn="জনপ্রতি">per person</p></article>
+      <article class="card"><p class="eyebrow" data-bn="দূরত্ব">Distance</p><h3 data-bn={place.distBn}>{place.dist}</h3></article>
+      <article class="card"><p class="eyebrow" data-bn="সেরা সময়">Best time</p><h3 data-bn={place.timeBn}>{place.time}</h3></article>
+      <article class="card"><p class="eyebrow" data-bn="সময়কাল">Duration</p><h3 data-bn={place.durBn}>{place.dur}</h3></article>
+    </div>
+    <h2 style="margin-top:2.2rem" data-bn="যা যা দেখবেন">Highlights</h2>
+    <div class="grid c2" style="margin-top:1rem">
+      {place.hen.map((h, i) => <article class="card"><h3>✓ <span data-bn={place.hbn[i]}>{h}</span></h3></article>)}
+    </div>
+    <div class="card" style="margin-top:2rem;text-align:center">
+      <h2 data-bn={`${place.bn} যেতে চান?`}>Want to visit {place.en}?</h2>
+      <p class="muted" data-bn="গ্রুপ ইভেন্টে যোগ দিন অথবা পরিবার/কোম্পানির জন্য কাস্টম ট্যুর বুক করুন। হটলাইন: +880 1960-174034">Join a group event or book a custom tour for your family or company. Hotline: +880 1960-174034</p>
+      <p><a class="btn" href={`${base}booking?type=event`} data-bn="এখনই বুক করুন">Book Now</a></p>
+    </div>
+    <h2 style="margin-top:2.2rem" data-bn="আরও গন্তব্য">More destinations</h2>
+    <div class="grid c3" style="margin-top:1rem">
+      {places.filter((p) => p.slug !== place.slug).map((p) => (
+        <article class="dest"><h3>{p.emoji} <span data-bn={p.bn}>{p.en}</span></h3><p data-bn={p.dbn}>{p.den}</p><a href={`${base}explore/${p.slug}`} data-bn="বিস্তারিত →">Explore →</a></article>
+      ))}
+    </div>
+  </div></section>
+</Layout>

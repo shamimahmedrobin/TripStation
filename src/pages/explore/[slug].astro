@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL;
 ---
 <Layout title={place.en} description={`${place.en} tour from Sylhet with Trip Station — ${place.den}`} path={`/explore/${place.slug}`}>
   <section class="explore-hero" style={`background:${place.grad}`}>
-    {place.slug === 'sreemangal' && <img class="explore-hero-img" src={`${base}hero-tea-garden.webp`} alt="" fetchpriority="high" />}
+    <img class="explore-hero-img" src={`${base}${place.slug === 'sreemangal' ? 'hero-tea-garden.webp' : 'explore-' + place.slug + '.webp'}`} alt={place.en} fetchpriority="high" />
     <div class="wrap">
       <p class="crumb"><a href={`${base}destination`} data-bn="গন্তব্য">Destinations</a> / <span data-bn={place.bn}>{place.en}</span></p>
       <h1>{place.emoji} <span data-bn={place.bn}>{place.en}</span></h1>

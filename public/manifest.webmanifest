@@ -1,0 +1,13 @@
+{
+  "name": "Trip Station",
+  "short_name": "Trip Station",
+  "description": "One Station, Endless Destinations — Sylhet travel agency",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#07306e",
+  "theme_color": "#07306e",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "logo.webp", "sizes": "256x256", "type": "image/webp" }
+  ]
+}

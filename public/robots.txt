@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin
+Disallow: /TripStation/admin
 
-Sitemap: https://tripstation.bd/sitemap.xml
+Sitemap: https://shamimahmedrobin.github.io/TripStation/sitemap.xml

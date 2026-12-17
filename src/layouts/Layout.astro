@@ -3,7 +3,8 @@ import '../styles/global.css';
 const { title, description, path = '/', admin = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const u = (p) => base + p.replace(/^\//, '');
-const canonical = 'https://tripstation.bd' + (path === '/' ? '/' : path);
+const siteOrigin = import.meta.env.SITE || 'https://tripstation.bd';
+const canonical = siteOrigin + base.replace(/\/$/,'') + (path === '/' ? '/' : path);
 const nav = [
   ['/', 'Home', 'হোম'], ['/event', 'Events', 'ইভেন্ট'], ['/flight', 'Flights', 'ফ্লাইট'],
   ['/hotel', 'Hotels', 'হোটেল'], ['/bus', 'Bus', 'বাস'], ['/car', 'Cars', 'গাড়ি'],
@@ -12,8 +13,8 @@ const nav = [
 ];
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'TravelAgency', name: 'Trip Station',
-  slogan: 'One Station, Endless Destinations', url: 'https://tripstation.bd',
-  logo: 'https://tripstation.bd/logo.webp', email: 'tripstation43@gmail.com',
+  slogan: 'One Station, Endless Destinations', url: siteOrigin + base,
+  logo: siteOrigin + base + 'logo.webp', email: 'tripstation43@gmail.com',
   telephone: '+8801960174034',
   address: { '@type': 'PostalAddress', streetAddress: '2nd Floor, Manru Shopping City, Chowhatta', addressLocality: 'Sylhet', postalCode: '3100', addressCountry: 'BD' },
   areaServed: ['Jaflong', 'Sada Pathor', 'Sreemangal', 'Ratargul', 'Lalakhal', 'Shapla Bil', "Cox's Bazar"],
@@ -27,17 +28,18 @@ const jsonLd = {
   <title>{title} | Trip Station — Sylhet Travel Agency</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="robots" content="index, follow" />
+  {admin ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Trip Station" />
   <meta property="og:title" content={title + ' | Trip Station'} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content="https://tripstation.bd/logo.webp" />
+  <meta property="og:image" content={siteOrigin + base + 'logo.webp'} />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#07306e" />
   <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon.png`} />
   <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
+  <link rel="manifest" href={`${import.meta.env.BASE_URL}manifest.webmanifest`} />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
 <body data-base={base}>
@@ -109,6 +111,6 @@ const jsonLd = {
   </footer>
   </>)}
   {!admin && <a class="wa-float" href="https://wa.me/8801805048402" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 WhatsApp</a>}
-  <script src={`${import.meta.env.BASE_URL}assets/app.js`} defer></script>
+  <script src={`${import.meta.env.BASE_URL}assets/app.js?v=3`} defer></script>
 </body>
 </html>

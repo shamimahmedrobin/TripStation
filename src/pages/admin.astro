@@ -26,7 +26,7 @@ import Layout from '../layouts/Layout.astro';
             <div class="card"><div class="stat" data-stat="employees">0</div><p class="muted">Employees (visible / total)</p></div>
           </div>
           <div class="card" style="margin-top:1.1rem">
-            <p class="muted" style="margin:0">Estimated booking value (excluding cancelled)</p>
+            <p class="muted" style="margin:0">Confirmed booking value (confirmed + completed only)</p>
             <div class="stat" data-stat="revenue">৳0</div>
           </div>
           <div class="notice" style="margin-top:1.1rem">
@@ -39,6 +39,8 @@ import Layout from '../layouts/Layout.astro';
         <section data-panel="bookings" hidden>
           <h1 style="font-size:1.8rem">Bookings</h1>
           <p class="muted">Change status (pending → confirmed → completed / cancelled) or delete. Customers see the status when they track their reference.</p>
+          <div class="row" style="margin-bottom:1rem"><input type="search" data-booking-search placeholder="Search reference, name or phone…" aria-label="Search bookings" />
+          <button class="btn blue" type="button" data-export-csv>⬇ Export bookings CSV</button></div>
           <div class="tablewrap"><table>
             <thead><tr><th>Reference</th><th>Customer</th><th>Details</th><th>Estimate</th><th>Status</th><th></th></tr></thead>
             <tbody data-admin-bookings></tbody>

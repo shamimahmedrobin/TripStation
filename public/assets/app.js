@@ -6,9 +6,11 @@
   'use strict';
   var BASE = (document.body && document.body.dataset.base) || '/';
   var KEY = 'tripstation.v1';
-  var lang = 'en'; // DEFAULT ALWAYS English on every load — never persisted.
+  var lang = 'en'; // Default English on a new visit; choice kept only for this browsing session.
+  try { if (sessionStorage.getItem('ts-lang') === 'bn') lang = 'bn'; } catch (e) {}
 
   var SEED = {
+    seedVersion: 2,
     events: [
       { id: 'ev-jaflong-jan27', title: 'Jaflong & Sada Pathor Day Tour', titleBn: 'জাফলং ও সাদা পাথর ডে ট্যুর', date: '2027-01-09', place: 'Jaflong + Sada Pathor, Sylhet', price: 2499, seats: 40, status: 'active', desc: 'Crystal-clear Piyain river, stone hills and the white stones of Sada Pathor — with transport, lunch and guide included.', descBn: 'স্বচ্ছ পিয়াইন নদী, পাথরের পাহাড় আর সাদা পাথর — পরিবহন, দুপুরের খাবার ও গাইডসহ।' },
       { id: 'ev-sreemangal-jan27', title: 'Sreemangal Tea Garden Escape', titleBn: 'শ্রীমঙ্গল চা বাগান ভ্রমণ', date: '2027-01-23', place: 'Sreemangal, Moulvibazar', price: 2999, seats: 35, status: 'active', desc: 'Rolling tea gardens, Lawachara rainforest and seven-layer tea — the tea capital of Bangladesh in one beautiful day.', descBn: 'সবুজ চা বাগান, লাউয়াছড়া বন আর সাত রঙের চা — একদিনেই চায়ের রাজধানী।' },
@@ -30,6 +32,13 @@
       if (!raw) { save(clone(SEED)); return clone(SEED); }
       var d = JSON.parse(raw);
       if (!d.events || !d.employees || !d.bookings) throw 0;
+      if (d.seedVersion !== SEED.seedVersion) {
+        // Seed updated: refresh seed events/employees, keep bookings + admin-added records.
+        var seedIds = SEED.events.map(function (e) { return e.id; });
+        d.events = SEED.events.concat(d.events.filter(function (e) { return seedIds.indexOf(e.id) < 0 && e.id !== 'ev-winter-dec26'; }));
+        SEED.employees.forEach(function (se) { if (!d.employees.find(function (e) { return e.id === se.id; })) d.employees.push(se); });
+        d.seedVersion = SEED.seedVersion; save(d);
+      }
       return d;
     } catch (e) { return clone(SEED); }
   }
@@ -75,7 +84,7 @@
     renderAll();
   }
   document.querySelectorAll('.langbtn').forEach(function (b) {
-    b.addEventListener('click', function () { lang = lang === 'bn' ? 'en' : 'bn'; applyLang(); });
+    b.addEventListener('click', function () { lang = lang === 'bn' ? 'en' : 'bn'; try { sessionStorage.setItem('ts-lang', lang); } catch (e) {} applyLang(); });
   });
 
   /* ---------- Mobile nav ---------- */
@@ -89,6 +98,10 @@
   if (scrim) scrim.addEventListener('click', closeNav);
   document.querySelectorAll('.navclose,.navlinks a').forEach(function (el) { el.addEventListener('click', closeNav); });
 
+  function bookedSeats(eventId) {
+    return db.bookings.filter(function (b) { return b.status !== 'cancelled' && b.details && b.details.eventId === eventId; })
+      .reduce(function (n, b) { return n + (parseInt(b.details.people, 10) || 1); }, 0);
+  }
   /* ---------- Public renderers ---------- */
   function eventCard(ev) {
     var st = eventState(ev);
@@ -102,7 +115,7 @@
       '<h3>' + esc(L(ev.title, ev.titleBn)) + '</h3>' +
       '<p class="muted">📅 ' + fmtDate(ev.date) + ' · 📍 ' + esc(ev.place) + '</p>' +
       '<p>' + esc(L(ev.desc, ev.descBn)) + '</p>' +
-      '<p><span class="price">' + taka(ev.price) + '</span> <span class="muted small">/ ' + L('person', 'জন') + ' · ' + esc(ev.seats) + ' ' + L('seats', 'আসন') + '</span></p>' + cta + '</article>';
+      '<p><span class="price">' + taka(ev.price) + '</span> <span class="muted small">/ ' + L('person', 'জন') + ' · ' + Math.max(0, (ev.seats||0) - bookedSeats(ev.id)) + ' ' + L('seats left', 'আসন বাকি') + '</span></p>' + cta + '</article>';
   }
   function renderEvents() {
     document.querySelectorAll('[data-events]').forEach(function (box) {
@@ -142,7 +155,11 @@
     result.dataset.query = q;
     if (!q) { result.innerHTML = ''; return; }
     var e = db.employees.find(function (x) { return !x.hidden && x.id.toUpperCase() === q; });
-    result.innerHTML = e
+    var expired = e && e.validity && e.validity < todayStr();
+    result.innerHTML = expired
+      ? '<div class="error" role="alert">⚠ ' + L('This employee ID expired on ', 'এই কর্মী আইডির মেয়াদ শেষ হয়েছে ') + '<strong>' + fmtDate(e.validity) + '</strong>. ' +
+        L('Do not pay this person. Call our hotline +880 1960-174034 to confirm.', 'এই ব্যক্তিকে টাকা দেবেন না। নিশ্চিত হতে হটলাইনে কল করুন: +880 1960-174034') + '</div>'
+      : e
       ? '<div class="grid" style="max-width:420px;margin:1rem auto">' + employeeCard(e, true) + '</div>'
       : '<div class="error" role="alert">✖ ' + L('No verified employee found with ID ', 'এই আইডির কোনো যাচাইকৃত কর্মী পাওয়া যায়নি: ') + '<strong>' + esc(q) + '</strong>. ' +
         L('If someone shows you this ID card, please call our hotline +880 1960-174034 before paying anything.', 'কেউ এই আইডি কার্ড দেখালে টাকা দেওয়ার আগে আমাদের হটলাইনে কল করুন: +880 1960-174034') + '</div>';
@@ -179,8 +196,27 @@
       var evSel = form.querySelector('[data-event-select]');
       if (evSel) { evSel.value = params.get('event'); evSel.dispatchEvent(new Event('change')); }
     }
+    // Date guards: no past travel dates
+    form.querySelectorAll('input[type="date"]').forEach(function (d) { d.min = todayStr(); });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn && btn.disabled) return;
+      var phone = String(new FormData(form).get('phone') || '').replace(/[\s-]/g, '');
+      if (!/^(\+?880|0)1[3-9]\d{8}$/.test(phone)) { toast(L('Please enter a valid Bangladeshi mobile number (01XXXXXXXXX).', 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (01XXXXXXXXX)।')); return; }
+      var dateVal = new FormData(form).get('date');
+      if (dateVal && dateVal < todayStr()) { toast(L('Travel date cannot be in the past.', 'ভ্রমণের তারিখ অতীতে হতে পারে না।')); return; }
+      var ret = form.querySelector('input[name="returnDate"]');
+      if (ret && ret.value && dateVal && ret.value < dateVal) { toast(L('Return date cannot be before the departure date.', 'ফেরার তারিখ যাওয়ার তারিখের আগে হতে পারে না।')); return; }
+      var evSel0 = form.querySelector('[data-event-select]');
+      if (evSel0 && evSel0.value) {
+        var evObj = db.events.find(function (x) { return x.id === evSel0.value; });
+        var people = parseInt((form.querySelector('input[name="people"]') || {}).value, 10) || 1;
+        if (evObj && evObj.seats && bookedSeats(evObj.id) + people > evObj.seats) {
+          toast(L('Not enough seats left for this event. Please call +880 1960-174034.', 'এই ইভেন্টে যথেষ্ট আসন বাকি নেই। কল করুন +880 1960-174034।')); return;
+        }
+      }
+      if (btn) { btn.disabled = true; setTimeout(function () { btn.disabled = false; }, 3000); }
       var fd = new FormData(form), details = {};
       fd.forEach(function (v, k) { if (['name', 'phone', 'email', 'date', 'payment'].indexOf(k) < 0) details[k] = v; });
       var sel = form.querySelector('[data-package]');
@@ -188,7 +224,7 @@
       var evSel = form.querySelector('[data-event-select]');
       if (evSel && evSel.value) {
         var found = db.events.find(function (x) { return x.id === evSel.value; });
-        if (found) details.event = found.title + ' (' + found.date + ')';
+        if (found) { details.event = found.title + ' (' + found.date + ')'; details.eventId = found.id; }
       }
       var ref = 'TS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
       var booking = {
@@ -249,10 +285,13 @@
     set('pending', db.bookings.filter(function (b) { return b.status === 'pending'; }).length);
     set('events', up);
     set('employees', db.employees.filter(function (e) { return !e.hidden; }).length + ' / ' + db.employees.length);
-    set('revenue', taka(db.bookings.filter(function (b) { return b.status !== 'cancelled'; }).reduce(function (s, b) { return s + (b.estimate || 0); }, 0)));
+    set('revenue', taka(db.bookings.filter(function (b) { return b.status === 'confirmed' || b.status === 'completed'; }).reduce(function (s, b) { return s + (b.estimate || 0); }, 0)));
 
     var bt = adminRoot.querySelector('[data-admin-bookings]');
-    if (bt) bt.innerHTML = db.bookings.length ? db.bookings.map(function (b, i) {
+    var q = ((adminRoot.querySelector('[data-booking-search]') || {}).value || '').toLowerCase();
+    var shown = db.bookings.map(function (b, i) { return { b: b, i: i }; })
+      .filter(function (x) { return !q || (x.b.ref + ' ' + x.b.name + ' ' + x.b.phone).toLowerCase().indexOf(q) >= 0; });
+    if (bt) bt.innerHTML = shown.length ? shown.map(function (x) { var b = x.b, i = x.i;
       return '<tr><td><strong>' + esc(b.ref) + '</strong><br><span class="muted small">' + esc(b.type) + '</span></td>' +
         '<td>' + esc(b.name) + '<br><a href="tel:' + esc(String(b.phone).replace(/\s/g, '')) + '">' + esc(b.phone) + '</a>' + (b.email ? '<br>' + esc(b.email) : '') + '</td>' +
         '<td>' + (b.date ? fmtDate(b.date) + '<br>' : '') + '<span class="small">' + esc(Object.values(b.details || {}).filter(Boolean).join(' · ')) + '</span></td>' +
@@ -260,7 +299,7 @@
         '<td><select data-booking-status="' + i + '" aria-label="Status">' +
         ['pending', 'confirmed', 'completed', 'cancelled'].map(function (s) { return '<option' + (b.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
         '</select></td><td><button class="btn small danger" data-booking-del="' + i + '">Delete</button></td></tr>';
-    }).join('') : '<tr><td colspan="6" class="muted">No bookings yet. New bookings from the website appear here instantly.</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="muted">No bookings found.</td></tr>';
 
     var et = adminRoot.querySelector('[data-admin-events]');
     if (et) et.innerHTML = db.events.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).map(function (e) {
@@ -319,6 +358,18 @@
       if (i !== undefined) { db.bookings[+i].status = ev.target.value; save(db); renderAll(); toast('Booking status updated.'); }
     });
 
+    var searchBox = adminRoot.querySelector('[data-booking-search]');
+    if (searchBox) searchBox.addEventListener('input', renderAdmin);
+    var exportBtn = adminRoot.querySelector('[data-export-csv]');
+    if (exportBtn) exportBtn.addEventListener('click', function () {
+      var rows = [['Reference','Type','Name','Phone','Email','Date','Estimate','Payment','Status','Details']]
+        .concat(db.bookings.map(function (b) { return [b.ref,b.type,b.name,b.phone,b.email||'',b.date||'',b.estimate,b.payment,b.status,
+          Object.values(b.details || {}).filter(Boolean).join(' · ')]; }));
+      var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
+      a.download = 'tripstation-bookings.csv'; a.click(); URL.revokeObjectURL(a.href);
+    });
     function fillEventForm(id) {
       var e = db.events.find(function (x) { return x.id === id; }); if (!e) return;
       var f = adminRoot.querySelector('[data-event-form]');
@@ -357,5 +408,10 @@
 
   function renderAll() { renderEvents(); renderEmployees(); fillEventSelects(); renderAdmin(); }
   window.addEventListener('storage', function (e) { if (e.key === KEY) { db = load(); renderAll(); } });
-  applyLang(); // also renders everything, in English by default
+  // Accessibility: link every label to its field
+  document.querySelectorAll('label:not([for])').forEach(function (lab, i) {
+    var field = lab.parentElement && lab.parentElement.querySelector('input,select,textarea');
+    if (field) { if (!field.id) field.id = 'f-' + i; lab.setAttribute('for', field.id); }
+  });
+  applyLang(); // renders everything; English default on a new visit
 })();

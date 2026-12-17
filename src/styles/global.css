@@ -179,3 +179,13 @@ body.nav-open{overflow:hidden}
   .has-sub.open .submenu{display:block}
   .submenu a{min-height:48px;border-bottom:0;background:var(--sky);margin-top:.35rem}
 }
+
+/* Full-screen hero: fills the viewport below the sticky header on every device */
+.hero{min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);display:flex;align-items:center}
+.hero-inner{width:100%;padding:clamp(2rem,6vh,4rem) 0}
+@media(max-width:640px){
+  .hero{min-height:calc(100svh - 72px)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;font-size:.85rem}
+  .hero-stats b{font-size:1.35rem}
+  .hero-cta .btn{flex:1 1 auto;padding:.7rem .8rem}
+}

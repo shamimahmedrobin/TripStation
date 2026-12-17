@@ -14,12 +14,7 @@ const packages = [
   <PageHead eyebrow="🚌 Bus" eyebrowBn="🚌 বাস" title="Bus Booking" titleBn="বাস বুকিং"
     text="AC and non-AC tickets on every major route — we confirm your seat and boarding point by phone."
     textBn="সব প্রধান রুটে এসি ও নন-এসি টিকিট — আসন ও ওঠার জায়গা ফোনে নিশ্চিত করি।" />
-  <section class="block"><div class="wrap grid c2" style="align-items:start">
-    <div class="grid">
-      <div class="card"><h3 data-bn="🎫 পছন্দের আসন">🎫 Preferred seat</h3><p class="muted" data-bn="সামনের আসন বা জানালার পাশে — পছন্দ জানালে চেষ্টা করি সেভাবেই দিতে।">Front seat or window side — tell us your preference and we will try our best.</p></div>
-      <div class="card"><h3 data-bn="👥 গ্রুপ বুকিং">👥 Group booking</h3><p class="muted" data-bn="পরিবার বা টিমের জন্য একসাথে অনেক আসন বুক করা যায়।">Book many seats together for family or team travel.</p></div>
-    </div>
-    <BookingForm type="bus" packages={packages}>
+  <section class="block"><div class="wrap booking-wrap"><BookingForm type="bus" packages={packages}>
       <div class="row">
         <div><label data-bn="কোথা থেকে">From</label><input name="from" required placeholder="Sylhet" /></div>
         <div><label data-bn="কোথায়">To</label><input name="to" required placeholder="Dhaka" /></div>

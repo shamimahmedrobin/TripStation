@@ -13,13 +13,7 @@ const packages = [
   <PageHead eyebrow="🏨 Hotels" eyebrowBn="🏨 হোটেল" title="Hotel Booking" titleBn="হোটেল বুকিং"
     text="Clean, safe, hand-picked stays — from Sylhet city hotels to tea-garden resorts and Cox's Bazar sea-view rooms."
     textBn="পরিষ্কার, নিরাপদ, বাছাই করা থাকার জায়গা — সিলেটের হোটেল থেকে চা বাগানের রিসোর্ট ও কক্সবাজারের সি-ভিউ রুম।" />
-  <section class="block"><div class="wrap grid c2" style="align-items:start">
-    <div class="grid">
-      <div class="card"><h3 data-bn="🌿 সিলেট ও শ্রীমঙ্গল">🌿 Sylhet &amp; Sreemangal</h3><p class="muted" data-bn="চা বাগানের পাশে রিসোর্ট, শহরের কেন্দ্রে আরামদায়ক হোটেল।">Tea-garden resorts and comfortable city-centre hotels.</p></div>
-      <div class="card"><h3 data-bn="🏖️ কক্সবাজার">🏖️ Cox's Bazar</h3><p class="muted" data-bn="সমুদ্রের কাছাকাছি সি-ভিউ রুম, পরিবারের জন্য উপযোগী।">Sea-view rooms near the beach, perfect for families.</p></div>
-      <div class="card"><h3 data-bn="✔️ যাচাই করা প্রপার্টি">✔️ Verified properties</h3><p class="muted" data-bn="যে হোটেলে নিজেরা থাকতে রাজি, শুধু সেগুলোই দিই।">We only offer places we would stay in ourselves.</p></div>
-    </div>
-    <BookingForm type="hotel" packages={packages}>
+  <section class="block"><div class="wrap booking-wrap"><BookingForm type="hotel" packages={packages}>
       <label data-bn="শহর / এলাকা">City / area</label>
       <input name="city" required placeholder="Sylhet / Sreemangal / Cox's Bazar" />
       <div class="row">

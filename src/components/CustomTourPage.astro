@@ -14,25 +14,7 @@ const packages = [
   <PageHead eyebrow="🏢 Corporate & Custom" eyebrowBn="🏢 কর্পোরেট ও কাস্টম" title="Corporate & Custom Tours" titleBn="কর্পোরেট ও কাস্টম ট্যুর"
     text="Any company, school or institution can book a fully customized tour — you choose the place, date and budget; we arrange transport, food, hotels and guides."
     textBn="যেকোনো কোম্পানি, স্কুল বা প্রতিষ্ঠান সম্পূর্ণ কাস্টমাইজড ট্যুর বুক করতে পারবে — জায়গা, তারিখ ও বাজেট আপনাদের; পরিবহন, খাবার, হোটেল ও গাইড আমাদের দায়িত্ব।" />
-  <section class="block"><div class="wrap">
-    <div class="grid c3">
-      <div class="card"><div class="icon">🏢</div><h3 data-bn="কোম্পানি পিকনিক">Company Picnic</h3><p class="muted" data-bn="বার্ষিক পিকনিক ও টিম আউটিং — বাস, খাবার, খেলাধুলা ও পুরস্কারসহ।">Annual picnic and team outing — bus, food, games and prizes included.</p></div>
-      <div class="card"><div class="icon">🎓</div><h3 data-bn="শিক্ষা সফর">Study Tour</h3><p class="muted" data-bn="স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের নিরাপদ ও সুশৃঙ্খল শিক্ষা সফর।">Safe, well-organized study tours for schools, colleges and universities.</p></div>
-      <div class="card"><div class="icon">👨‍👩‍👧‍👦</div><h3 data-bn="পারিবারিক কাস্টম ট্যুর">Family Custom Tour</h3><p class="muted" data-bn="পরিবারের সবার পছন্দমতো নিজস্ব রুট ও সময়সূচি।">Your own route and schedule, exactly how your family likes it.</p></div>
-    </div>
-  </div></section>
-  <section class="block" style="background:#fff"><div class="wrap grid c2" style="align-items:start">
-    <div>
-      <h2 data-bn="কীভাবে কাজ করে?">How it works</h2>
-      <ol style="font-size:1.05rem;line-height:2">
-        <li data-bn="ফর্মটি পূরণ করুন — প্রতিষ্ঠান, লোকসংখ্যা, গন্তব্য ও বাজেট জানান।">Fill the form — organization, group size, destination and budget.</li>
-        <li data-bn="আমরা কল করে বিস্তারিত প্ল্যান ও চূড়ান্ত মূল্য জানাব।">We call you with a detailed plan and final price.</li>
-        <li data-bn="অগ্রিম পেমেন্টে বুকিং নিশ্চিত — বাকিটা ট্যুরের দিন।">Booking confirmed with advance payment — rest on tour day.</li>
-        <li data-bn="ট্যুরের দিন আমাদের টিম সবকিছু পরিচালনা করবে।">On tour day, our team manages everything.</li>
-      </ol>
-      <div class="notice"><strong data-bn="বড় গ্রুপ?">Large group?</strong> <span data-bn="৫০+ জনের জন্য বিশেষ কর্পোরেট রেট পেতে সরাসরি কল করুন:"> For 50+ people, call us directly for a special corporate rate:</span> <a href="tel:+8801960174034"><strong>+880 1960-174034</strong></a></div>
-    </div>
-    <BookingForm type="corporate" packages={packages}>
+  <section class="block"><div class="wrap booking-wrap"><BookingForm type="corporate" packages={packages}>
       <label data-bn="প্রতিষ্ঠান / কোম্পানির নাম">Organization / company name</label>
       <input name="organization" placeholder="e.g. ABC Ltd / XYZ School" />
       <label data-bn="গন্তব্য">Destination</label>

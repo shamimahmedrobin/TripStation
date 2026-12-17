@@ -13,12 +13,7 @@ const packages = [
   <PageHead eyebrow="🚗 Cars" eyebrowBn="🚗 গাড়ি" title="Car Rental" titleBn="গাড়ি ভাড়া"
     text="Private cars, microbus and tourist vehicles with experienced, polite drivers — for day tours, airport transfer or multi-day trips."
     textBn="অভিজ্ঞ ও ভদ্র চালকসহ প্রাইভেট কার, মাইক্রোবাস ও পর্যটক গাড়ি — ডে ট্যুর, এয়ারপোর্ট ট্রান্সফার বা বহুদিনের ভ্রমণে।" />
-  <section class="block"><div class="wrap grid c2" style="align-items:start">
-    <div class="grid">
-      <div class="card"><h3 data-bn="🧭 ডে ট্যুরের জন্য সেরা">🧭 Perfect for day tours</h3><p class="muted" data-bn="জাফলং, সাদা পাথর, রাতারগুল, লালাখাল — নিজের সময়মতো ঘুরুন।">Jaflong, Sada Pathor, Ratargul, Lalakhal — travel on your own schedule.</p></div>
-      <div class="card"><h3 data-bn="✈️ এয়ারপোর্ট পিকআপ">✈️ Airport pickup</h3><p class="muted" data-bn="সিলেট ওসমানী এয়ারপোর্ট থেকে হোটেল পর্যন্ত নিরাপদ ট্রান্সফার।">Safe transfer from Sylhet Osmani Airport to your hotel.</p></div>
-    </div>
-    <BookingForm type="car" packages={packages}>
+  <section class="block"><div class="wrap booking-wrap"><BookingForm type="car" packages={packages}>
       <label data-bn="কোথায় যাবেন / রুট">Destination / route</label>
       <input name="route" required placeholder="Sylhet → Jaflong → Sada Pathor" />
       <div class="row">

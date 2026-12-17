@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+const services = [
+  ['✈️','/flight','Flight Booking','ফ্লাইট বুকিং','Domestic & international flights at the best fares — Sylhet, Dhaka, Cox\u2019s Bazar and beyond.','সেরা ভাড়ায় দেশি ও আন্তর্জাতিক ফ্লাইট — সিলেট, ঢাকা, কক্সবাজারসহ সব রুটে।'],
+  ['🏨','/hotel','Hotel Booking','হোটেল বুকিং','Hand-picked hotels and resorts in Sylhet, Sreemangal, Cox\u2019s Bazar and all over Bangladesh.','সিলেট, শ্রীমঙ্গল, কক্সবাজারসহ সারাদেশে বাছাই করা হোটেল ও রিসোর্ট।'],
+  ['🚌','/bus','Bus Booking','বাস বুকিং','AC & non-AC bus tickets on every major route, booked in minutes.','সব প্রধান রুটে এসি ও নন-এসি বাসের টিকিট, মিনিটেই বুকিং।'],
+  ['🚗','/car','Car Rental','গাড়ি ভাড়া','Private cars, microbus and tourist vehicles with experienced drivers.','অভিজ্ঞ চালকসহ প্রাইভেট কার, মাইক্রোবাস ও পর্যটক গাড়ি।'],
+  ['🏢','/custom-tour','Corporate & Custom Tours','কর্পোরেট ও কাস্টম ট্যুর','Companies, schools and institutions: fully customized group tours, picnics and study tours.','কোম্পানি, স্কুল ও প্রতিষ্ঠানের জন্য সম্পূর্ণ কাস্টমাইজড গ্রুপ ট্যুর, পিকনিক ও শিক্ষা সফর।'],
+  ['🎟️','/event','Tour Events','ট্যুর ইভেন্ট','Join our scheduled group tours — Jaflong, Ratargul, Sreemangal, Cox\u2019s Bazar and more.','আমাদের নির্ধারিত গ্রুপ ট্যুরে যোগ দিন — জাফলং, রাতারগুল, শ্রীমঙ্গল, কক্সবাজারসহ আরও অনেক।'],
+];
+const dests = [
+  ['Jaflong','জাফলং','Piyain river & stone hills at the foot of Meghalaya.','মেঘালয়ের পাদদেশে পিয়াইন নদী ও পাথরের পাহাড়।'],
+  ['Sada Pathor','সাদা পাথর','A riverbed of white stones and crystal water.','সাদা পাথর আর স্বচ্ছ পানির নদীতীর।'],
+  ['Sreemangal','শ্রীমঙ্গল','The tea capital — endless green tea gardens.','চায়ের রাজধানী — অন্তহীন সবুজ চা বাগান।'],
+  ['Ratargul','রাতারগুল','Bangladesh\u2019s only freshwater swamp forest.','বাংলাদেশের একমাত্র জলাবন।'],
+  ['Lalakhal','লালাখাল','Emerald-green river between tea estates.','চা বাগানের মাঝে পান্না-সবুজ নদী।'],
+  ['Shapla Bil','শাপলা বিল','A lake covered in red water lilies at dawn.','ভোরে লাল শাপলায় ঢাকা বিল।'],
+  ["Cox's Bazar",'কক্সবাজার','The world\u2019s longest natural sea beach.','বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্র সৈকত।'],
+];
+---
+<Layout title="Dream • Plan • Travel" description="Trip Station Sylhet — tour events, flight, hotel, bus and car booking, corporate custom tours to Jaflong, Sreemangal, Ratargul, Cox's Bazar. One Station, Endless Destinations." path="/">
+  <section class="hero">
+    <div class="hero-scene" aria-hidden="true">
+      <div class="sun"></div><div class="plane">✈️</div>
+      <svg class="layer-far" viewBox="0 0 2400 400" preserveAspectRatio="none">
+        <defs><g id="far"><path d="M0 400 L0 260 Q200 120 420 210 Q640 90 860 190 Q1040 130 1200 220 L1200 400 Z" fill="#7fb8e8"/><path d="M1200 400 L1200 260 Q1400 120 1620 210 Q1840 90 2060 190 Q2240 130 2400 220 L2400 400 Z" fill="#7fb8e8"/></g></defs><use href="#far"/>
+      </svg>
+      <svg class="layer-mid" viewBox="0 0 2400 400" preserveAspectRatio="none">
+        <defs><g id="mid">
+          <path d="M0 400 L0 220 Q300 90 600 180 Q900 90 1200 200 L1200 400 Z" fill="#3d9e57"/>
+          <path d="M1200 400 L1200 220 Q1500 90 1800 180 Q2100 90 2400 200 L2400 400 Z" fill="#3d9e57"/>
+          <g stroke="#2c7a42" stroke-width="7" fill="none" opacity=".65">
+            <path d="M0 260 Q300 140 600 220 Q900 140 1200 240"/><path d="M1200 260 Q1500 140 1800 220 Q2100 140 2400 240"/>
+            <path d="M0 310 Q300 200 600 270 Q900 200 1200 290"/><path d="M1200 310 Q1500 200 1800 270 Q2100 200 2400 290"/>
+            <path d="M0 360 Q300 260 600 320 Q900 260 1200 340"/><path d="M1200 360 Q1500 260 1800 320 Q2100 260 2400 340"/>
+          </g>
+        </g></defs><use href="#mid"/>
+      </svg>
+      <svg class="layer-near" viewBox="0 0 2400 400" preserveAspectRatio="none">
+        <defs><g id="near">
+          <path d="M0 400 L0 240 Q350 120 700 210 Q1000 140 1200 230 L1200 400 Z" fill="#176b35"/>
+          <path d="M1200 400 L1200 240 Q1550 120 1900 210 Q2200 140 2400 230 L2400 400 Z" fill="#176b35"/>
+          <g stroke="#0f5227" stroke-width="9" fill="none" opacity=".8">
+            <path d="M0 300 Q350 190 700 265 Q1000 205 1200 285"/><path d="M1200 300 Q1550 190 1900 265 Q2200 205 2400 285"/>
+            <path d="M0 355 Q350 255 700 320 Q1000 270 1200 340"/><path d="M1200 355 Q1550 255 1900 320 Q2200 270 2400 340"/>
+          </g>
+          <g fill="#0b3d1e"><path d="M180 215 l26 -70 l26 70 Z"/><path d="M1380 215 l26 -70 l26 70 Z"/><path d="M920 200 l22 -58 l22 58 Z"/><path d="M2120 200 l22 -58 l22 58 Z"/></g>
+        </g></defs><use href="#near"/>
+      </svg>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">📍 Sylhet, Bangladesh · DREAM • PLAN • TRAVEL</p>
+      <h1 data-bn="এক স্টেশন, অসংখ্য গন্তব্য।">One Station, <span>Endless Destinations.</span></h1>
+      <p class="lead" data-bn="সিলেটের চা বাগান থেকে কক্সবাজারের সমুদ্র — ট্যুর ইভেন্ট, ফ্লাইট, হোটেল, বাস, গাড়ি আর কর্পোরেট কাস্টম ট্যুর, সব এক জায়গায়।">From Sylhet's tea gardens to the sea at Cox's Bazar — tour events, flights, hotels, bus, cars and corporate custom tours, all in one place.</p>
+      <div class="hero-cta">
+        <a class="btn" href="/event" data-bn="আসন্ন ট্যুর দেখুন →">See Upcoming Tours →</a>
+        <a class="btn ghost" href="/booking" data-bn="এখনই বুক করুন">Book Now</a>
+      </div>
+      <div class="hero-stats">
+        <span><b>7+</b><span data-bn="জনপ্রিয় গন্তব্য">Popular destinations</span></span>
+        <span><b>6</b><span data-bn="বুকিং সেবা">Booking services</span></span>
+        <span><b>24/7</b><span data-bn="হটলাইন সাপোর্ট">Hotline support</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block"><div class="wrap">
+    <p class="eyebrow" data-bn="আমাদের সেবা">Our Services</p>
+    <h2 data-bn="ভ্রমণের সবকিছু, এক স্টেশনে">Everything for your trip, at one station</h2>
+    <div class="grid c3" style="margin-top:1.4rem">
+      {services.map(([icon, href, en, bn, den, dbn]) => (
+        <article class="card"><div class="icon">{icon}</div><h3 data-bn={bn}>{en}</h3><p class="muted" data-bn={dbn}>{den}</p>
+        <p><a href={href} data-bn="বুক করুন →"><strong>Book now →</strong></a></p></article>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="block" style="background:#fff"><div class="wrap">
+    <p class="eyebrow" data-bn="★ হাইলাইটেড">★ Highlighted</p>
+    <h2 data-bn="আসন্ন ট্যুর ইভেন্ট">Upcoming Tour Events</h2>
+    <p class="muted" data-bn="আসন সীমিত — পছন্দের ট্যুরটি আজই বুক করুন।">Seats are limited — book your favourite tour today.</p>
+    <div class="grid c3" data-events="upcoming" data-limit="3" style="margin-top:1.4rem">
+      <article class="card event-card"><span class="badge hot">★ Upcoming</span><h3>Jaflong &amp; Sada Pathor Day Tour</h3><p class="muted">📅 9 Jan 2027 · 📍 Jaflong + Sada Pathor, Sylhet</p><p><span class="price">৳2,499</span></p><a class="btn small" href="/event">Book this tour</a></article>
+      <article class="card event-card"><span class="badge hot">★ Upcoming</span><h3>Sreemangal Tea Garden Escape</h3><p class="muted">📅 23 Jan 2027 · 📍 Sreemangal</p><p><span class="price">৳2,999</span></p><a class="btn small" href="/event">Book this tour</a></article>
+      <article class="card event-card"><span class="badge hot">★ Upcoming</span><h3>Ratargul Swamp Forest &amp; Lalakhal</h3><p class="muted">📅 13 Feb 2027 · 📍 Ratargul + Lalakhal</p><p><span class="price">৳2,799</span></p><a class="btn small" href="/event">Book this tour</a></article>
+    </div>
+    <p style="margin-top:1.4rem"><a class="btn blue" href="/event" data-bn="সব ইভেন্ট দেখুন">View All Events</a></p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <p class="eyebrow" data-bn="গন্তব্য">Destinations</p>
+    <h2 data-bn="যেখানে যেতে মন চায়">Places you'll love</h2>
+    <div class="grid c3" style="margin-top:1.4rem">
+      {dests.map(([en, bn, den, dbn]) => (
+        <article class="dest"><h3 data-bn={bn}>{en}</h3><p data-bn={dbn}>{den}</p><a href="/destination" data-bn="বিস্তারিত →">Explore →</a></article>
+      ))}
+      <article class="dest"><h3 data-bn="আপনার পছন্দের জায়গা?">Your own place?</h3><p data-bn="কাস্টম ট্যুরে যেকোনো গন্তব্য বেছে নিন।">Pick any destination with a custom tour.</p><a href="/custom-tour" data-bn="কাস্টম ট্যুর →">Custom Tour →</a></article>
+    </div>
+  </div></section>
+
+  <section class="block" style="background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff"><div class="wrap" style="text-align:center">
+    <h2 style="color:#fff" data-bn="কোম্পানি বা প্রতিষ্ঠানের গ্রুপ ট্যুর?">Company or institution group tour?</h2>
+    <p style="color:#d8ecff;max-width:640px;margin-inline:auto" data-bn="বার্ষিক পিকনিক, শিক্ষা সফর বা টিম আউটিং — পরিবহন, খাবার, হোটেলসহ সম্পূর্ণ কাস্টমাইজড প্যাকেজ আমরা সাজিয়ে দেব।">Annual picnic, study tour or team outing — we arrange the complete customized package with transport, food and hotels.</p>
+    <p style="margin-top:1.2rem"><a class="btn" href="/custom-tour" data-bn="কর্পোরেট ট্যুর বুক করুন">Book a Corporate Tour</a></p>
+  </div></section>
+</Layout>

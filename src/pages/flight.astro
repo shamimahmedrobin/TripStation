@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import BookingForm from '../components/BookingForm.astro';
+const packages = [
+  { label: 'Sylhet → Dhaka (one way)', price: 4500 },
+  { label: 'Dhaka → Sylhet (one way)', price: 4500 },
+  { label: "Dhaka → Cox's Bazar (one way)", price: 5500 },
+  { label: 'Sylhet → Dhaka → Sylhet (return)', price: 8500 },
+  { label: 'International / other route (estimate)', price: 25000 },
+];
+---
+<Layout title="Flight Booking" description="Book domestic and international flights with Trip Station Sylhet — Sylhet, Dhaka, Cox's Bazar and worldwide routes at the best fares." path="/flight">
+  <PageHead eyebrow="✈️ Flights" eyebrowBn="✈️ ফ্লাইট" title="Flight Booking" titleBn="ফ্লাইট বুকিং"
+    text="Tell us your route and date — we confirm the best available fare by phone before you pay."
+    textBn="রুট ও তারিখ জানান — টাকা দেওয়ার আগেই সেরা ভাড়া ফোনে নিশ্চিত করব।" />
+  <section class="block"><div class="wrap grid c2" style="align-items:start">
+    <div>
+      <h2 data-bn="কেন আমাদের মাধ্যমে ফ্লাইট বুক করবেন?">Why book flights with us?</h2>
+      <div class="grid">
+        <div class="card"><h3 data-bn="💰 সেরা ভাড়া খুঁজে দিই">💰 Best-fare search</h3><p class="muted" data-bn="সব এয়ারলাইন্সের ভাড়া তুলনা করে সবচেয়ে সাশ্রয়ী অপশন দিই।">We compare all airlines and offer the most affordable option.</p></div>
+        <div class="card"><h3 data-bn="🔁 তারিখ বদল ও রিফান্ড সাপোর্ট">🔁 Date change &amp; refund support</h3><p class="muted" data-bn="পরিকল্পনা বদলালে আমরাই এয়ারলাইন্সের সাথে সব ব্যবস্থা করি।">If plans change, we handle everything with the airline for you.</p></div>
+        <div class="card"><h3 data-bn="📞 মানুষের সাপোর্ট, বট নয়">📞 Human support, not a bot</h3><p class="muted" data-bn="হটলাইন +880 1960-174034 — যেকোনো সময় কল করুন।">Hotline +880 1960-174034 — call any time.</p></div>
+      </div>
+    </div>
+    <BookingForm type="flight" packages={packages}>
+      <div class="row">
+        <div><label data-bn="কোথা থেকে">From</label><input name="from" required placeholder="Sylhet (ZYL)" /></div>
+        <div><label data-bn="কোথায়">To</label><input name="to" required placeholder="Dhaka (DAC)" /></div>
+      </div>
+      <div class="row">
+        <div><label data-bn="যাত্রী সংখ্যা">Passengers</label><input name="passengers" type="number" min="1" max="50" value="1" data-mult /></div>
+        <div><label data-bn="ক্লাস">Class</label><select name="class"><option>Economy</option><option>Business</option></select></div>
+      </div>
+      <label data-bn="ফেরার তারিখ (রিটার্ন হলে)">Return date (if return trip)</label>
+      <input name="returnDate" type="date" />
+    </BookingForm>
+  </div></section>
+</Layout>

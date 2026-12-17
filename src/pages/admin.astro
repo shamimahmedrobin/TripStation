@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Admin Panel" description="Trip Station admin panel — manage bookings, events and employee profiles." path="/admin">
+  <div data-admin>
+    <div class="admin-shell">
+      <aside class="admin-side" aria-label="Admin menu">
+        <h2 style="color:#fff;margin-top:0">⚙️ Admin Panel</h2>
+        <p class="small" style="color:#8fb8e8">Trip Station — changes sync instantly to the public pages in this browser.</p>
+        <button data-panel-btn="dashboard" aria-selected="true">📊 Dashboard</button>
+        <button data-panel-btn="bookings" aria-selected="false">🎟️ Bookings</button>
+        <button data-panel-btn="events" aria-selected="false">📅 Events</button>
+        <button data-panel-btn="employees" aria-selected="false">🪪 Employees</button>
+        <button data-panel-btn="settings" aria-selected="false">🛠️ Data &amp; Sync</button>
+        <p style="margin-top:1.4rem"><a href="/" style="color:#ffb26b;font-weight:800">← View Website</a></p>
+      </aside>
+      <div class="admin-main">
+        <button class="btn ghost small admin-burger" type="button">☰ Menu</button>
+
+        <section data-panel="dashboard">
+          <h1 style="font-size:1.8rem">Dashboard</h1>
+          <div class="grid c4">
+            <div class="card"><div class="stat" data-stat="bookings">0</div><p class="muted">Total bookings</p></div>
+            <div class="card"><div class="stat" data-stat="pending">0</div><p class="muted">Pending bookings</p></div>
+            <div class="card"><div class="stat" data-stat="events">0</div><p class="muted">Upcoming events</p></div>
+            <div class="card"><div class="stat" data-stat="employees">0</div><p class="muted">Employees (visible / total)</p></div>
+          </div>
+          <div class="card" style="margin-top:1.1rem">
+            <p class="muted" style="margin:0">Estimated booking value (excluding cancelled)</p>
+            <div class="stat" data-stat="revenue">৳0</div>
+          </div>
+          <div class="notice" style="margin-top:1.1rem">
+            <strong>How sync works:</strong> events, employees and bookings are stored in this browser
+            (localStorage) and every change appears instantly on the public pages — including other open tabs.
+            For multi-device / multi-admin production sync, connect Supabase (see README + <code>supabase/schema.sql</code>).
+          </div>
+        </section>
+
+        <section data-panel="bookings" hidden>
+          <h1 style="font-size:1.8rem">Bookings</h1>
+          <p class="muted">Change status (pending → confirmed → completed / cancelled) or delete. Customers see the status when they track their reference.</p>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Reference</th><th>Customer</th><th>Details</th><th>Estimate</th><th>Status</th><th></th></tr></thead>
+            <tbody data-admin-bookings></tbody>
+          </table></div>
+        </section>
+
+        <section data-panel="events" hidden>
+          <h1 style="font-size:1.8rem">Events</h1>
+          <p class="muted">Upcoming events are highlighted on the site. After the date passes an event becomes <strong>Completed</strong> automatically. Use <strong>Mark Cancelled</strong> for sudden cancellations — it can be restored any time.</p>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Event</th><th>Date</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody data-admin-events></tbody>
+          </table></div>
+          <h2 style="margin-top:2rem">Add / Edit Event</h2>
+          <form data-event-form class="card">
+            <input type="hidden" name="id" />
+            <div class="row">
+              <div><label>Title (English) *</label><input name="title" required placeholder="Jaflong Day Tour" /></div>
+              <div><label>Title (Bangla)</label><input name="titleBn" placeholder="জাফলং ডে ট্যুর" /></div>
+            </div>
+            <div class="row">
+              <div><label>Date *</label><input name="date" type="date" required /></div>
+              <div><label>Place *</label><input name="place" required placeholder="Jaflong, Sylhet" /></div>
+            </div>
+            <div class="row">
+              <div><label>Price per person (৳) *</label><input name="price" type="number" min="0" required placeholder="2499" /></div>
+              <div><label>Seats</label><input name="seats" type="number" min="0" placeholder="40" /></div>
+            </div>
+            <label>Description (English)</label><textarea name="desc"></textarea>
+            <label>Description (Bangla)</label><textarea name="descBn"></textarea>
+            <p style="margin-top:1rem"><button class="btn" type="submit">Save Event</button>
+            <button class="btn ghost" type="reset">Clear</button></p>
+          </form>
+        </section>
+
+        <section data-panel="employees" hidden>
+          <h1 style="font-size:1.8rem">Employees</h1>
+          <p class="muted">Add, edit, delete or <strong>hide</strong> employee profiles. Hidden employees never appear publicly and their ID verifies as “not found” — perfect when someone leaves or an ID card is lost.</p>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Employee</th><th>Role</th><th>Blood</th><th>Phone</th><th>Validity</th><th>Visibility</th><th>Actions</th></tr></thead>
+            <tbody data-admin-employees></tbody>
+          </table></div>
+          <h2 style="margin-top:2rem">Add / Edit Employee</h2>
+          <form data-emp-form class="card">
+            <div class="row">
+              <div><label>Employee ID *</label><input name="id" required placeholder="TS-002" style="text-transform:uppercase" /></div>
+              <div><label>Full name *</label><input name="name" required /></div>
+            </div>
+            <div class="row">
+              <div><label>Role *</label><input name="role" required placeholder="Event Team / Tour Guide / Manager" /></div>
+              <div><label>Blood group</label><input name="blood" placeholder="B+" /></div>
+            </div>
+            <div class="row">
+              <div><label>Phone *</label><input name="phone" required placeholder="+880 1XXX-XXXXXX" /></div>
+              <div><label>ID validity date</label><input name="validity" type="date" /></div>
+            </div>
+            <label style="display:flex;gap:.6rem;align-items:center;font-weight:700">
+              <input type="checkbox" name="hidden" style="width:22px;height:22px;min-height:0" /> Hidden (not shown publicly, ID will not verify)
+            </label>
+            <p style="margin-top:1rem"><button class="btn" type="submit">Save Employee</button>
+            <button class="btn ghost" type="reset">Clear</button></p>
+            <p class="small muted">QR tip: print the ID-card QR pointing to <strong>https://tripstation.bd/employees?id=TS-002</strong> (with the employee's own ID) for one-scan verification.</p>
+          </form>
+        </section>
+
+        <section data-panel="settings" hidden>
+          <h1 style="font-size:1.8rem">Data &amp; Sync</h1>
+          <div class="card">
+            <h3>Current mode: this-browser sync</h3>
+            <p class="muted">All data is stored in this browser's localStorage. Admin changes reflect instantly on public pages in the same browser (and other open tabs). Bookings made on a customer's phone are stored on that phone — they do <strong>not</strong> reach this admin panel yet.</p>
+            <h3>Production mode: Supabase (recommended before launch)</h3>
+            <ol style="line-height:1.9">
+              <li>Create a free project at supabase.com</li>
+              <li>Run <code>supabase/schema.sql</code> in the SQL editor</li>
+              <li>Copy <code>.env.example</code> to <code>.env</code> and add your project URL + anon key</li>
+              <li>Swap the store functions in <code>public/assets/app.js</code> for Supabase queries (same shapes)</li>
+              <li>Protect this admin page with Supabase Auth before going public</li>
+            </ol>
+            <p class="small muted">Full steps are in README.md. No backend is faked — until Supabase is connected, treat this as a same-browser demo/admin.</p>
+          </div>
+          <div class="card" style="margin-top:1.1rem">
+            <h3>Danger zone</h3>
+            <p class="muted">Reset events, employees and bookings back to the original seed data.</p>
+            <button class="btn danger" data-reset-data type="button">Reset All Data to Seed</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

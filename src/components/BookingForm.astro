@@ -1,0 +1,46 @@
+---
+/* Reusable polished booking form. Slot = type-specific fields.
+   Props: type, packages [{label,labelBn,price}], eventSelect (bool) */
+const { type, packages = [], eventSelect = false } = Astro.props;
+---
+<div class="card">
+  <form data-booking={type}>
+    {eventSelect ? (
+      <>
+        <label for="evsel" data-bn="ইভেন্ট বেছে নিন">Choose event</label>
+        <select id="evsel" name="eventPick" data-package data-event-select required></select>
+      </>
+    ) : packages.length ? (
+      <>
+        <label for={'pkg-' + type} data-bn="প্যাকেজ / অপশন বেছে নিন">Choose package / option</label>
+        <select id={'pkg-' + type} name="packagePick" data-package>
+          {packages.map((p) => <option value={p.label} data-price={p.price}>{p.label} — ৳{p.price.toLocaleString('en-IN')}</option>)}
+        </select>
+      </>
+    ) : null}
+    <slot />
+    <div class="row">
+      <div><label data-bn="আপনার নাম *">Your name *</label><input name="name" required autocomplete="name" data-bn-ph="পুরো নাম" placeholder="Full name" /></div>
+      <div><label data-bn="মোবাইল নম্বর *">Mobile number *</label><input name="phone" required type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" /></div>
+    </div>
+    <div class="row">
+      <div><label data-bn="ইমেইল (ঐচ্ছিক)">Email (optional)</label><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+      <div><label data-bn="ভ্রমণের তারিখ *">Travel date *</label><input name="date" type="date" required /></div>
+    </div>
+    <label data-bn="পেমেন্ট পদ্ধতি">Payment method</label>
+    <select name="payment">
+      <option value="bkash">bKash</option>
+      <option value="nagad">Nagad</option>
+      <option value="bank" data-bn="ব্যাংক ট্রান্সফার">Bank transfer</option>
+      <option value="cash" data-bn="অফিসে নগদ">Cash at office</option>
+    </select>
+    <p class="small muted" data-bn="পেমেন্ট ম্যানুয়ালি নিশ্চিত করা হয় — বুকিংয়ের পর আমাদের টিম কল করে পেমেন্টের নির্দেশনা দেবে। কোনো অনলাইন পেমেন্ট এখনই কাটা হবে না।">Payment is confirmed manually — after booking, our team calls you with payment instructions. Nothing is charged online right now.</p>
+    <div class="estimate">
+      <span data-bn="আনুমানিক মোট:">Estimated total:</span>
+      <strong data-estimate style="font-size:1.5rem;color:var(--orange2)">৳0</strong>
+      <span class="small muted" data-bn="(চূড়ান্ত মূল্য কল করে নিশ্চিত করা হবে)">(final price confirmed by phone)</span>
+    </div>
+    <p style="margin-top:1rem"><button class="btn" type="submit" style="width:100%" data-bn="বুকিং নিশ্চিত করুন →">Confirm Booking →</button></p>
+  </form>
+  <div class="success" data-booking-done hidden></div>
+</div>

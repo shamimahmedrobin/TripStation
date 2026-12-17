@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import BookingForm from '../components/BookingForm.astro';
+const types = [
+  ['/event','🎟️ Tour Event','ট্যুর ইভেন্ট'],['/flight','✈️ Flight','ফ্লাইট'],['/hotel','🏨 Hotel','হোটেল'],
+  ['/bus','🚌 Bus','বাস'],['/car','🚗 Car','গাড়ি'],['/custom-tour','🏢 Corporate / Custom','কর্পোরেট / কাস্টম'],
+];
+---
+<Layout title="Book & Track Booking" description="Book a Trip Station tour event online and track your booking with your reference number. Flight, hotel, bus, car and corporate tour booking also available." path="/booking">
+  <PageHead eyebrow="Booking" eyebrowBn="বুকিং" title="Book & Track" titleBn="বুকিং ও ট্র্যাকিং"
+    text="Book an upcoming tour event below, or track an existing booking with your reference (e.g. TS-ABC123) or mobile number."
+    textBn="নিচে আসন্ন ট্যুর ইভেন্ট বুক করুন, অথবা রেফারেন্স (যেমন TS-ABC123) বা মোবাইল নম্বর দিয়ে আগের বুকিং দেখুন।" />
+  <section class="block"><div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Booking types">
+      {types.map(([href, en, bn]) => <a class="btn ghost small" href={href} data-bn={bn}>{en}</a>)}
+    </div>
+    <div class="grid c2" style="align-items:start">
+      <div>
+        <h2 data-bn="🎟️ ট্যুর ইভেন্ট বুক করুন">🎟️ Book a Tour Event</h2>
+        <BookingForm type="event" eventSelect={true}>
+          <label data-bn="কতজন যাবেন?">How many people?</label>
+          <input name="people" type="number" min="1" max="200" value="2" data-mult />
+          <label data-bn="বিশেষ অনুরোধ (ঐচ্ছিক)">Special request (optional)</label>
+          <textarea name="note" data-bn-ph="যেমন: জানালার পাশের আসন, নিরামিষ খাবার" placeholder="e.g. window seat, vegetarian food"></textarea>
+        </BookingForm>
+      </div>
+      <div>
+        <h2 data-bn="🔍 বুকিং খুঁজুন">🔍 Track Your Booking</h2>
+        <form data-lookup-form class="card">
+          <label for="lookup" data-bn="বুকিং রেফারেন্স বা মোবাইল নম্বর">Booking reference or mobile number</label>
+          <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+            <input id="lookup" required placeholder="TS-XXXXXX / 01XXXXXXXXX" style="flex:1;min-width:200px" />
+            <button class="btn blue" type="submit" data-bn="খুঁজুন">Search</button>
+          </div>
+          <p class="small muted" data-bn="বুকিংয়ের পর পাওয়া রেফারেন্সটি ব্যবহার করুন। স্ট্যাটাস: pending → confirmed → completed।">Use the reference you received after booking. Status: pending → confirmed → completed.</p>
+        </form>
+        <div data-lookup-result aria-live="polite"></div>
+        <div class="notice" style="margin-top:1.2rem">
+          <strong data-bn="সাহায্য লাগবে?">Need help?</strong>
+          <span data-bn=" হটলাইন"> Hotline</span> <a href="tel:+8801960174034"><strong>+880 1960-174034</strong></a> ·
+          <a href="https://wa.me/8801805048402" target="_blank" rel="noopener"><strong>WhatsApp +880 1805-048402</strong></a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</Layout>

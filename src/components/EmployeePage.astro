@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from './PageHead.astro';
+const { path = '/employee' } = Astro.props;
+---
+<Layout title="Verify Employee" description="Verify a Trip Station employee ID card by scanning its QR code or entering the Employee ID. Only genuine, active staff profiles are shown." path={path}>
+  <PageHead eyebrow="ID Card Verification" eyebrowBn="আইডি কার্ড যাচাই" title="Verify Our Employee" titleBn="আমাদের কর্মী যাচাই করুন"
+    text="Scan the QR code on the ID card, or enter the Employee ID below. Only genuine, active Trip Station staff will be verified."
+    textBn="আইডি কার্ডের QR কোড স্ক্যান করুন, অথবা নিচে কর্মী আইডি লিখুন। শুধু প্রকৃত, সক্রিয় Trip Station কর্মীই যাচাই হবে।" />
+  <section class="block"><div class="wrap" style="max-width:760px">
+    <form data-verify-form class="card">
+      <label for="empid" data-bn="কর্মী আইডি (যেমন: TS-001)">Employee ID (e.g. TS-001)</label>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <input id="empid" name="id" required placeholder="TS-001" style="flex:1;min-width:200px;text-transform:uppercase" autocomplete="off" />
+        <button class="btn" type="submit" data-bn="যাচাই করুন">Verify</button>
+      </div>
+      <p class="small muted" data-bn="টাকা দেওয়ার আগে সবসময় যাচাই করুন। সন্দেহ হলে হটলাইনে কল করুন: +880 1960-174034">Always verify before paying anyone. If in doubt, call our hotline: +880 1960-174034</p>
+    </form>
+    <div data-verify-result aria-live="polite"></div>
+  </div></section>
+  <section class="block" style="background:#fff"><div class="wrap">
+    <h2 data-bn="আমাদের টিম">Our Team</h2>
+    <div class="grid c3" data-employees style="margin-top:1.2rem">
+      <article class="card" style="text-align:center"><div class="avatar" style="margin:0 auto">SR</div><h3>Sazzadur Rahman Shihab</h3>
+      <p class="muted">Event Team<br />Employee ID: <strong>TS-001</strong><br />Blood Group: B+<br />Valid until: 31 Dec 2027</p></article>
+    </div>
+  </div></section>
+</Layout>

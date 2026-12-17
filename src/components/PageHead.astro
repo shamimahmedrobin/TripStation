@@ -1,0 +1,8 @@
+---
+const { eyebrow, eyebrowBn, title, titleBn, text, textBn } = Astro.props;
+---
+<div class="pagehead"><div class="wrap">
+  <p class="eyebrow" style="color:#ffb26b" data-bn={eyebrowBn}>{eyebrow}</p>
+  <h1 data-bn={titleBn}>{title}</h1>
+  <p data-bn={textBn}>{text}</p>
+</div></div>

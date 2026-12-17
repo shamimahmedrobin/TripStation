@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import BookingForm from '../components/BookingForm.astro';
+const packages = [
+  { label: 'Standard room / night', price: 2500 },
+  { label: 'Deluxe room / night', price: 4000 },
+  { label: 'Family room / night', price: 5500 },
+  { label: 'Resort / premium / night', price: 9000 },
+];
+---
+<Layout title="Hotel Booking" description="Book hotels and resorts in Sylhet, Sreemangal, Cox's Bazar and across Bangladesh with Trip Station — confirmed by phone, pay by bKash/Nagad/bank/cash." path="/hotel">
+  <PageHead eyebrow="🏨 Hotels" eyebrowBn="🏨 হোটেল" title="Hotel Booking" titleBn="হোটেল বুকিং"
+    text="Clean, safe, hand-picked stays — from Sylhet city hotels to tea-garden resorts and Cox's Bazar sea-view rooms."
+    textBn="পরিষ্কার, নিরাপদ, বাছাই করা থাকার জায়গা — সিলেটের হোটেল থেকে চা বাগানের রিসোর্ট ও কক্সবাজারের সি-ভিউ রুম।" />
+  <section class="block"><div class="wrap grid c2" style="align-items:start">
+    <div class="grid">
+      <div class="card"><h3 data-bn="🌿 সিলেট ও শ্রীমঙ্গল">🌿 Sylhet &amp; Sreemangal</h3><p class="muted" data-bn="চা বাগানের পাশে রিসোর্ট, শহরের কেন্দ্রে আরামদায়ক হোটেল।">Tea-garden resorts and comfortable city-centre hotels.</p></div>
+      <div class="card"><h3 data-bn="🏖️ কক্সবাজার">🏖️ Cox's Bazar</h3><p class="muted" data-bn="সমুদ্রের কাছাকাছি সি-ভিউ রুম, পরিবারের জন্য উপযোগী।">Sea-view rooms near the beach, perfect for families.</p></div>
+      <div class="card"><h3 data-bn="✔️ যাচাই করা প্রপার্টি">✔️ Verified properties</h3><p class="muted" data-bn="যে হোটেলে নিজেরা থাকতে রাজি, শুধু সেগুলোই দিই।">We only offer places we would stay in ourselves.</p></div>
+    </div>
+    <BookingForm type="hotel" packages={packages}>
+      <label data-bn="শহর / এলাকা">City / area</label>
+      <input name="city" required placeholder="Sylhet / Sreemangal / Cox's Bazar" />
+      <div class="row">
+        <div><label data-bn="রাতের সংখ্যা">Nights</label><input name="nights" type="number" min="1" max="60" value="1" data-mult /></div>
+        <div><label data-bn="রুমের সংখ্যা">Rooms</label><input name="rooms" type="number" min="1" max="30" value="1" data-mult /></div>
+      </div>
+      <label data-bn="অতিথি সংখ্যা">Guests</label>
+      <input name="guests" type="number" min="1" max="100" value="2" />
+    </BookingForm>
+  </div></section>
+</Layout>

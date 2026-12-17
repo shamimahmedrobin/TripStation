@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import BookingForm from '../components/BookingForm.astro';
+const packages = [
+  { label: 'Private car (sedan) / day', price: 4500 },
+  { label: 'Microbus (8–10 seats) / day', price: 7000 },
+  { label: 'Tourist vehicle / jeep / day', price: 6000 },
+  { label: 'Airport pickup / drop', price: 2000 },
+];
+---
+<Layout title="Car Rental" description="Rent private cars, microbus and tourist vehicles with experienced drivers in Sylhet for Jaflong, Sreemangal, Ratargul and airport transfers — Trip Station." path="/car">
+  <PageHead eyebrow="🚗 Cars" eyebrowBn="🚗 গাড়ি" title="Car Rental" titleBn="গাড়ি ভাড়া"
+    text="Private cars, microbus and tourist vehicles with experienced, polite drivers — for day tours, airport transfer or multi-day trips."
+    textBn="অভিজ্ঞ ও ভদ্র চালকসহ প্রাইভেট কার, মাইক্রোবাস ও পর্যটক গাড়ি — ডে ট্যুর, এয়ারপোর্ট ট্রান্সফার বা বহুদিনের ভ্রমণে।" />
+  <section class="block"><div class="wrap grid c2" style="align-items:start">
+    <div class="grid">
+      <div class="card"><h3 data-bn="🧭 ডে ট্যুরের জন্য সেরা">🧭 Perfect for day tours</h3><p class="muted" data-bn="জাফলং, সাদা পাথর, রাতারগুল, লালাখাল — নিজের সময়মতো ঘুরুন।">Jaflong, Sada Pathor, Ratargul, Lalakhal — travel on your own schedule.</p></div>
+      <div class="card"><h3 data-bn="✈️ এয়ারপোর্ট পিকআপ">✈️ Airport pickup</h3><p class="muted" data-bn="সিলেট ওসমানী এয়ারপোর্ট থেকে হোটেল পর্যন্ত নিরাপদ ট্রান্সফার।">Safe transfer from Sylhet Osmani Airport to your hotel.</p></div>
+    </div>
+    <BookingForm type="car" packages={packages}>
+      <label data-bn="কোথায় যাবেন / রুট">Destination / route</label>
+      <input name="route" required placeholder="Sylhet → Jaflong → Sada Pathor" />
+      <div class="row">
+        <div><label data-bn="দিনের সংখ্যা">Days</label><input name="days" type="number" min="1" max="30" value="1" data-mult /></div>
+        <div><label data-bn="যাত্রী সংখ্যা">Passengers</label><input name="passengers" type="number" min="1" max="30" value="4" /></div>
+      </div>
+      <label data-bn="পিকআপের জায়গা">Pickup point</label>
+      <input name="pickup" placeholder="Hotel / Airport / Chowhatta, Sylhet" />
+    </BookingForm>
+  </div></section>
+</Layout>

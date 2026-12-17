@@ -80,9 +80,9 @@
 
   /* ---------- Mobile nav ---------- */
   var burger = document.querySelector('.burger'), navlinks = document.querySelector('.navlinks'), scrim = document.querySelector('.scrim');
-  function closeNav() { if (navlinks) navlinks.classList.remove('open'); if (scrim) scrim.classList.remove('show'); if (burger) burger.setAttribute('aria-expanded', 'false'); }
+  function closeNav() { document.body.classList.remove('nav-open'); if (navlinks) navlinks.classList.remove('open'); if (scrim) scrim.classList.remove('show'); if (burger) burger.setAttribute('aria-expanded', 'false'); }
   if (burger) burger.addEventListener('click', function () {
-    var open = navlinks.classList.toggle('open');
+    var open = navlinks.classList.toggle('open'); document.body.classList.toggle('nav-open', open);
     if (scrim) scrim.classList.toggle('show', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });

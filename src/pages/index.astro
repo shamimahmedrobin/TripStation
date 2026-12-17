@@ -20,36 +20,11 @@ const dests = [
 ---
 <Layout title="Dream • Plan • Travel" description="Trip Station Sylhet — tour events, flight, hotel, bus and car booking, corporate custom tours to Jaflong, Sreemangal, Ratargul, Cox's Bazar. One Station, Endless Destinations." path="/">
   <section class="hero">
-    <div class="hero-scene" aria-hidden="true">
-      <div class="sun"></div><div class="plane">✈️</div>
-      <svg class="layer-far" viewBox="0 0 2400 400" preserveAspectRatio="none">
-        <defs><g id="far"><path d="M0 400 L0 260 Q200 120 420 210 Q640 90 860 190 Q1040 130 1200 220 L1200 400 Z" fill="#7fb8e8"/><path d="M1200 400 L1200 260 Q1400 120 1620 210 Q1840 90 2060 190 Q2240 130 2400 220 L2400 400 Z" fill="#7fb8e8"/></g></defs><use href="#far"/>
-      </svg>
-      <svg class="layer-mid" viewBox="0 0 2400 400" preserveAspectRatio="none">
-        <defs><g id="mid">
-          <path d="M0 400 L0 220 Q300 90 600 180 Q900 90 1200 200 L1200 400 Z" fill="#3d9e57"/>
-          <path d="M1200 400 L1200 220 Q1500 90 1800 180 Q2100 90 2400 200 L2400 400 Z" fill="#3d9e57"/>
-          <g stroke="#2c7a42" stroke-width="7" fill="none" opacity=".65">
-            <path d="M0 260 Q300 140 600 220 Q900 140 1200 240"/><path d="M1200 260 Q1500 140 1800 220 Q2100 140 2400 240"/>
-            <path d="M0 310 Q300 200 600 270 Q900 200 1200 290"/><path d="M1200 310 Q1500 200 1800 270 Q2100 200 2400 290"/>
-            <path d="M0 360 Q300 260 600 320 Q900 260 1200 340"/><path d="M1200 360 Q1500 260 1800 320 Q2100 260 2400 340"/>
-          </g>
-        </g></defs><use href="#mid"/>
-      </svg>
-      <svg class="layer-near" viewBox="0 0 2400 400" preserveAspectRatio="none">
-        <defs><g id="near">
-          <path d="M0 400 L0 240 Q350 120 700 210 Q1000 140 1200 230 L1200 400 Z" fill="#176b35"/>
-          <path d="M1200 400 L1200 240 Q1550 120 1900 210 Q2200 140 2400 230 L2400 400 Z" fill="#176b35"/>
-          <g stroke="#0f5227" stroke-width="9" fill="none" opacity=".8">
-            <path d="M0 300 Q350 190 700 265 Q1000 205 1200 285"/><path d="M1200 300 Q1550 190 1900 265 Q2200 205 2400 285"/>
-            <path d="M0 355 Q350 255 700 320 Q1000 270 1200 340"/><path d="M1200 355 Q1550 255 1900 320 Q2200 270 2400 340"/>
-          </g>
-          <g fill="#0b3d1e"><path d="M180 215 l26 -70 l26 70 Z"/><path d="M1380 215 l26 -70 l26 70 Z"/><path d="M920 200 l22 -58 l22 58 Z"/><path d="M2120 200 l22 -58 l22 58 Z"/></g>
-        </g></defs><use href="#near"/>
-      </svg>
+    <div class="hero-photo" aria-hidden="true">
+      <img src={`${import.meta.env.BASE_URL}hero-tea-garden.webp`} srcset={`${import.meta.env.BASE_URL}hero-tea-garden-mobile.webp 900w, ${import.meta.env.BASE_URL}hero-tea-garden.webp 1600w`} sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
+      <div class="hero-shade"></div>
     </div>
     <div class="wrap hero-inner">
-      <p class="eyebrow">📍 Sylhet, Bangladesh · DREAM • PLAN • TRAVEL</p>
       <h1 data-bn="এক স্টেশন, অসংখ্য গন্তব্য।">One Station, <span>Endless Destinations.</span></h1>
       <p class="lead" data-bn="সিলেটের চা বাগান থেকে কক্সবাজারের সমুদ্র — ট্যুর ইভেন্ট, ফ্লাইট, হোটেল, বাস, গাড়ি আর কর্পোরেট কাস্টম ট্যুর, সব এক জায়গায়।">From Sylhet's tea gardens to the sea at Cox's Bazar — tour events, flights, hotels, bus, cars and corporate custom tours, all in one place.</p>
       <div class="hero-cta">

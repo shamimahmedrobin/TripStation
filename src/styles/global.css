@@ -13,7 +13,7 @@ p{margin:.4em 0}.muted{color:var(--muted)}.small{font-size:.88rem}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 /* Header */
 .topbar{background:var(--navy2);color:#cfe5ff;font-size:.85rem}.topbar .wrap{display:flex;gap:1.2rem;flex-wrap:wrap;padding:.35rem 0}.topbar a{color:#fff;font-weight:700}
-header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:1rem;padding:.55rem 0}
 .brand{display:flex;align-items:center;gap:.6rem;color:var(--navy);font-weight:900;font-size:1.25rem;flex:none}
 .brand:hover{text-decoration:none}.brand img{width:52px;height:52px;object-fit:contain;border-radius:12px}
@@ -27,7 +27,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);ba
 .burger span{display:block;height:3px;background:var(--navy);border-radius:3px;margin:5px 0;transition:.2s}
 @media(max-width:980px){
  .burger{display:block}
- .navlinks{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);background:#fff;flex-direction:column;align-items:stretch;padding:5.2rem 1.1rem 1.5rem;box-shadow:-16px 0 40px rgba(7,48,110,.25);transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;z-index:60}
+ .navlinks{position:fixed;top:0;right:0;height:100dvh;width:min(320px,86vw);background:#fff;flex-direction:column;align-items:stretch;padding:5.2rem 1.1rem 1.5rem;box-shadow:-16px 0 40px rgba(7,48,110,.25);transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;z-index:60}
  .navlinks.open{transform:none}.navlinks a{padding:.85rem .9rem;font-size:1.05rem;border-bottom:1px solid var(--line)}
  .navclose{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer}
  .scrim{position:fixed;inset:0;background:rgba(5,34,79,.5);z-index:55;opacity:0;pointer-events:none;transition:.2s}.scrim.show{opacity:1;pointer-events:auto}
@@ -115,3 +115,17 @@ footer.site h3{color:#fff}footer.site a{color:#cfe5ff;display:block;padding:.3re
 .pagehead{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:clamp(2.2rem,6vw,3.6rem) 0}
 .pagehead h1{color:#fff}.pagehead p{color:#d8ecff;max-width:700px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:.7rem 1rem;z-index:99;border-radius:10px}
+
+/* Hero photo panorama (uploaded Sylhet tea garden, slow pan) */
+.hero-photo{position:absolute;inset:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 62%;transform:scale(1.12);animation:heroPan 36s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroPan{from{transform:scale(1.12) translateX(-1.6%)}to{transform:scale(1.12) translateX(1.6%)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,32,70,.72) 0%,rgba(4,32,70,.45) 48%,rgba(4,32,70,.08) 100%),linear-gradient(0deg,rgba(4,32,70,.55),transparent 45%)}
+.hero{color:#fff}
+.hero h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .lead{color:#eaf4ff}
+.hero-stats{color:#fff}
+.hero .btn.ghost{background:rgba(255,255,255,.92)}
+@media(max-width:640px){.hero-shade{background:linear-gradient(0deg,rgba(4,32,70,.78) 0%,rgba(4,32,70,.38) 55%,rgba(4,32,70,.18) 100%)}}
+@media(prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
+body.nav-open{overflow:hidden}

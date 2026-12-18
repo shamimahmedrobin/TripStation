@@ -67,9 +67,10 @@ const base = import.meta.env.BASE_URL;
     </div>
     <h2 style="margin-top:2.2rem" data-bn="আরও গন্তব্য">More destinations</h2>
     <div class="grid c3" style="margin-top:1rem">
-      {places.filter((p) => p.slug !== place.slug).map((p) => (
+      {places.filter((p) => p.slug !== place.slug).slice(0,3).map((p) => (
         <article class="dest"><h3>{p.emoji} <span data-bn={p.bn}>{p.en}</span></h3><p data-bn={p.dbn}>{p.den}</p><a href={`${base}explore/${p.slug}`} data-bn="বিস্তারিত →">Explore →</a></article>
       ))}
     </div>
+    <p style="margin-top:1.6rem;text-align:center"><a class="btn blue" href={`${base}destination`} data-bn="সব গন্তব্য দেখুন →">See All Destinations →</a></p>
   </div></section>
 </Layout>

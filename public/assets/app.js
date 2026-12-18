@@ -418,5 +418,18 @@
     var field = lab.parentElement && lab.parentElement.querySelector('input,select,textarea');
     if (field) { if (!field.id) field.id = 'f-' + i; lab.setAttribute('for', field.id); }
   });
+  // Lazy loading: images below the hero + sections reveal as they scroll in
+  document.querySelectorAll('img:not([fetchpriority="high"])').forEach(function (img) {
+    if (!img.loading) img.loading = 'lazy';
+    img.decoding = 'async';
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('section.block, .card, .dest').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.9) { el.classList.add('reveal'); io.observe(el); }
+    });
+  }
   applyLang(); // renders everything; English default on a new visit
 })();

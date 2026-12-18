@@ -1,5 +1,5 @@
 :root{--navy:#07306e;--navy2:#05224f;--blue:#0b7ff0;--sky:#e8f3fe;--orange:#ff7a00;--orange2:#f06400;--red:#ed1c24;--ink:#12233d;--muted:#5a6b82;--line:#dbe7f5;--bg:#f6faff;--card:#fff;--green:#0a8a4b;--amber:#b77900;--radius:18px;--shadow:0 10px 30px rgba(7,48,110,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{overflow-x:clip}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
 img{max-width:100%;height:auto}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
@@ -201,3 +201,23 @@ body.nav-open{overflow:hidden}
   footer.site .cols{gap:1.8rem;padding:2.4rem 0}
   input,select,textarea{padding:.9rem 1rem}
 }
+
+/* Sticky nav must survive scroll (overflow-x:hidden on html broke it) */
+header.site{position:sticky;top:0;z-index:60;box-shadow:0 4px 18px rgba(7,48,110,.08)}
+/* WhatsApp logo-only float */
+.wa-float{width:60px;height:60px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;right:18px;bottom:18px}
+.wa-float:hover{transform:translateY(-2px)}
+/* Tidy hero */
+.hero h1{max-width:14ch}
+.hero .lead{max-width:56ch;line-height:1.65}
+.hero-stats{margin-top:2.4rem;background:rgba(4,32,70,.38);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:1rem 1.3rem;max-width:640px}
+.hero-stats b{color:#ffb26b}
+@media(max-width:640px){
+  .hero h1{font-size:2.35rem}
+  .hero-stats{padding:.9rem 1rem}
+  .hero-cta{gap:.7rem}
+}
+/* Lazy reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}

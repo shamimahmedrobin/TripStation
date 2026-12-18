@@ -41,9 +41,7 @@ const base = import.meta.env.BASE_URL;
     <div class="booking-wrap" style="margin-top:2rem">
       <h2 data-bn="এই ট্যুরটি বুক করুন">Book this tour</h2>
       <div class="error" data-event-closed hidden style="margin-bottom:1rem"></div>
-      <BookingForm type="event" packages={[{ label: ev.title, price: ev.price }]} fixedPackage={true} eventId={ev.id} eventDate={ev.date} eventTitle={ev.title}>
-        <label data-bn="কতজন যাবেন?">How many people?</label>
-        <input name="people" type="number" min="1" max="200" value="2" data-mult />
+      <BookingForm type="event" packages={[{ label: ev.title, price: ev.price }]} fixedPackage={true} eventLayout={true} eventId={ev.id} eventDate={ev.date} eventTitle={ev.title}>
         <label data-bn="বিশেষ অনুরোধ (ঐচ্ছিক)">Special request (optional)</label>
         <textarea name="note" data-bn-ph="যেমন: জানালার পাশের আসন, নিরামিষ খাবার" placeholder="e.g. window seat, vegetarian food"></textarea>
       </BookingForm>

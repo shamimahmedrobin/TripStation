@@ -204,7 +204,7 @@
     }
     // Date guards: no past travel dates
     form.querySelectorAll('input[type="date"]').forEach(function (d) { d.min = todayStr(); });
-    if (form.dataset.eventDate) { var dd = form.querySelector('input[name="date"]'); if (dd) { dd.value = form.dataset.eventDate; dd.readOnly = true; } }
+    if (form.dataset.eventDate) { var dd = form.querySelector('input[name="date"]'); if (dd) dd.value = form.dataset.eventDate; }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
@@ -266,6 +266,9 @@
         || '<option value="" data-price="0">' + L('No upcoming events', 'কোনো আসন্ন ইভেন্ট নেই') + '</option>';
       var wanted = cur || new URLSearchParams(location.search).get('event');
       if (wanted) sel.value = wanted;
+      var chosen = db.events.find(function (x) { return x.id === sel.value; });
+      var dateField = sel.form && sel.form.querySelector('input[name="date"]');
+      if (chosen && dateField) dateField.value = chosen.date;
       sel.dispatchEvent(new Event('change'));
     });
   }

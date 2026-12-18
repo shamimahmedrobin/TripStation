@@ -1,7 +1,8 @@
 ---
 /* Reusable polished booking form. Slot = type-specific fields.
-   Props: type, packages [{label,labelBn,price}], eventSelect (bool) */
-const { type, packages = [], eventSelect = false, fixedPackage = false, eventId, eventDate, eventTitle } = Astro.props;
+   eventLayout: Seats → Name → Mobile → Email → Special request (slot) → Payment.
+   No date field — the event date is already in the details (hidden input). */
+const { type, packages = [], eventSelect = false, fixedPackage = false, eventLayout = false, eventId, eventDate, eventTitle } = Astro.props;
 ---
 <div class="card">
   <form data-booking={type} data-event-id={eventId} data-event-date={eventDate} data-event-title={eventTitle}>
@@ -18,15 +19,32 @@ const { type, packages = [], eventSelect = false, fixedPackage = false, eventId,
         </select>
       </div>
     ) : null}
-    <slot />
-    <div class="row">
-      <div><label data-bn="আপনার নাম *">Your name *</label><input name="name" required autocomplete="name" data-bn-ph="পুরো নাম" placeholder="Full name" /></div>
-      <div><label data-bn="মোবাইল নম্বর *">Mobile number *</label><input name="phone" required type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" /></div>
-    </div>
-    <div class="row">
-      <div><label data-bn="ইমেইল (ঐচ্ছিক)">Email (optional)</label><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
-      <div><label data-bn="ভ্রমণের তারিখ *">Travel date *</label><input name="date" type="date" required /></div>
-    </div>
+    {eventLayout ? (
+      <>
+        <label data-bn="আসন সংখ্যা (কতজন যাবেন?)">Seats (how many people?)</label>
+        <input name="people" type="number" min="1" max="200" value="2" data-mult />
+        <label data-bn="আপনার নাম *">Your name *</label>
+        <input name="name" required autocomplete="name" data-bn-ph="পুরো নাম" placeholder="Full name" />
+        <label data-bn="মোবাইল নম্বর *">Mobile number *</label>
+        <input name="phone" required type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
+        <label data-bn="ইমেইল (ঐচ্ছিক)">Email (optional)</label>
+        <input name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+        <slot />
+        <input name="date" type="hidden" value={eventDate} />
+      </>
+    ) : (
+      <>
+        <slot />
+        <div class="row">
+          <div><label data-bn="আপনার নাম *">Your name *</label><input name="name" required autocomplete="name" data-bn-ph="পুরো নাম" placeholder="Full name" /></div>
+          <div><label data-bn="মোবাইল নম্বর *">Mobile number *</label><input name="phone" required type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" /></div>
+        </div>
+        <div class="row">
+          <div><label data-bn="ইমেইল (ঐচ্ছিক)">Email (optional)</label><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+          <div><label data-bn="ভ্রমণের তারিখ *">Travel date *</label><input name="date" type="date" required /></div>
+        </div>
+      </>
+    )}
     <label data-bn="পেমেন্ট পদ্ধতি">Payment method</label>
     <select name="payment">
       <option value="bkash">bKash</option>

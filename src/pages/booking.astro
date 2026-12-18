@@ -18,9 +18,7 @@ const types = [
     <div class="grid c2 booking-grid">
       <div class="booking-panel">
         <h2 data-bn="🎟️ ট্যুর ইভেন্ট বুক করুন">🎟️ Book a Tour Event</h2>
-        <BookingForm type="event" eventSelect={true}>
-          <label data-bn="কতজন যাবেন?">How many people?</label>
-          <input name="people" type="number" min="1" max="200" value="2" data-mult />
+        <BookingForm type="event" eventSelect={true} eventLayout={true}>
           <label data-bn="বিশেষ অনুরোধ (ঐচ্ছিক)">Special request (optional)</label>
           <textarea name="note" data-bn-ph="যেমন: জানালার পাশের আসন, নিরামিষ খাবার" placeholder="e.g. window seat, vegetarian food"></textarea>
         </BookingForm>

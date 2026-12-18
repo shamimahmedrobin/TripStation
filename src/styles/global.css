@@ -189,3 +189,15 @@ body.nav-open{overflow:hidden}
   .hero-stats b{font-size:1.35rem}
   .hero-cta .btn{flex:1 1 auto;padding:.7rem .8rem}
 }
+
+/* Comfortable phone spacing */
+@media(max-width:640px){
+  .wrap{width:calc(100% - 40px)}
+  section.block{padding:2.6rem 0}
+  .card,.dest{padding:1.35rem}
+  .grid{gap:1.15rem}
+  h2{margin-bottom:.7em}
+  .hero-inner{padding:2.2rem 0}
+  footer.site .cols{gap:1.8rem;padding:2.4rem 0}
+  input,select,textarea{padding:.9rem 1rem}
+}

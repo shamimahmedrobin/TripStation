@@ -43,16 +43,6 @@ const dests = [
     </div>
   </section>
 
-  <section class="block"><div class="wrap">
-    <p class="eyebrow" data-bn="আমাদের সেবা">Our Services</p>
-    <h2 data-bn="ভ্রমণের সবকিছু, এক স্টেশনে">Everything for your trip, at one station</h2>
-    <div class="grid c3" style="margin-top:1.4rem">
-      {services.map(([icon, href, en, bn, den, dbn]) => (
-        <article class="card"><div class="icon">{icon}</div><h3 data-bn={bn}>{en}</h3><p class="muted" data-bn={dbn}>{den}</p>
-        <p><a href={`${import.meta.env.BASE_URL}${href.slice(1)}`} data-bn="বুক করুন →"><strong>Book now →</strong></a></p></article>
-      ))}
-    </div>
-  </div></section>
 
   <section class="block" style="background:#fff"><div class="wrap">
     <p class="eyebrow" data-bn="★ হাইলাইটেড">★ Highlighted</p>
@@ -69,27 +59,15 @@ const dests = [
   <section class="block"><div class="wrap">
     <p class="eyebrow" data-bn="গন্তব্য">Destinations</p>
     <h2 data-bn="যেখানে যেতে মন চায়">Places you'll love</h2>
-    <div class="grid c3" style="margin-top:1.4rem">
-      {dests.map(([en, slug, bn, den, dbn]) => (
+    <div class="grid c4" style="margin-top:1.4rem">
+      {dests.slice(0,4).map(([en, slug, bn, den, dbn]) => (
         <article class="dest"><h3 data-bn={bn}>{en}</h3><p data-bn={dbn}>{den}</p><a href={`${import.meta.env.BASE_URL}explore/${slug}`} data-bn="বিস্তারিত →">Explore →</a></article>
       ))}
-      <article class="dest"><h3 data-bn="আপনার পছন্দের জায়গা?">Your own place?</h3><p data-bn="কাস্টম ট্যুরে যেকোনো গন্তব্য বেছে নিন।">Pick any destination with a custom tour.</p><a href={`${import.meta.env.BASE_URL}custom-tour`} data-bn="কাস্টম ট্যুর →">Custom Tour →</a></article>
     </div>
+    <p style="margin-top:1.6rem;text-align:center"><a class="btn blue" href={`${import.meta.env.BASE_URL}destination`} data-bn="সব গন্তব্য দেখুন →">See All Destinations →</a></p>
   </div></section>
 
 
-  <section class="block" style="background:#fff"><div class="wrap policy">
-    <p class="eyebrow" data-bn="সাধারণ প্রশ্ন">FAQ</p>
-    <h2 data-bn="যা জানতে চান">Questions, answered</h2>
-    <h3 data-bn="বুকিং কীভাবে নিশ্চিত হয়?">How is my booking confirmed?</h3>
-    <p class="muted" data-bn="ফর্ম পূরণ করুন, আমরা কল করে চূড়ান্ত মূল্য নিশ্চিত করব। অগ্রিম পেমেন্টে বুকিং নিশ্চিত, বাকিটা ভ্রমণের দিন।">Fill the form and we call you to confirm the final price. Advance payment confirms the booking; the rest is payable on the travel day.</p>
-    <h3 data-bn="পেমেন্ট কীভাবে করব?">How do I pay?</h3>
-    <p class="muted" data-bn="bKash, Nagad, ব্যাংক ট্রান্সফার বা অফিসে নগদ। ওয়েবসাইটে অনলাইনে কোনো টাকা কাটা হয় না।">bKash, Nagad, bank transfer or cash at our office. Nothing is charged online on this website.</p>
-    <h3 data-bn="ইভেন্ট বাতিল হলে?">What if an event is cancelled?</h3>
-    <p class="muted" data-bn="আমরা বাতিল করলে সম্পূর্ণ রিফান্ড অথবা নতুন তারিখ বেছে নিতে পারবেন। বিস্তারিত Refund Policy পেজে।">If we cancel, you choose a full refund or a new date. See the Refund Policy in the footer.</p>
-    <h3 data-bn="কর্মী আসল কিনা বুঝবো কীভাবে?">How do I know an employee is real?</h3>
-    <p class="muted" data-bn="আইডি কার্ডের QR স্ক্যান করুন অথবা Verify Employee পেজে আইডি চেক করুন। মেয়াদ শেষ কার্ড যাচাইয়ে ধরা পড়বে।">Scan the QR on their ID card or check the ID on our Verify Employee page. Expired cards are flagged there.</p>
-  </div></section>
   <section class="block" style="background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff"><div class="wrap" style="text-align:center">
     <h2 style="color:#fff" data-bn="কোম্পানি বা প্রতিষ্ঠানের গ্রুপ ট্যুর?">Company or institution group tour?</h2>
     <p style="color:#d8ecff;max-width:640px;margin-inline:auto" data-bn="বার্ষিক পিকনিক, শিক্ষা সফর বা টিম আউটিং — পরিবহন, খাবার, হোটেলসহ সম্পূর্ণ কাস্টমাইজড প্যাকেজ আমরা সাজিয়ে দেব।">Annual picnic, study tour or team outing — we arrange the complete customized package with transport, food and hotels.</p>

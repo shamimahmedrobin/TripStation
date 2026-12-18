@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BookingForm from '../../components/BookingForm.astro';
+export function getStaticPaths() {
+  const events = [
+    { slug:'jaflong-sada-pathor-jan-2027', id:'ev-jaflong-jan27', title:'Jaflong & Sada Pathor Day Tour', titleBn:'জাফলং ও সাদা পাথর ডে ট্যুর', date:'2027-01-09', dateLabel:'9 Jan 2027', place:'Jaflong + Sada Pathor, Sylhet', price:2499, seats:40, img:'explore-jaflong.webp',
+      desc:'Crystal-clear Piyain river, stone hills and the white stones of Sada Pathor — with transport, lunch and guide included.',
+      descBn:'স্বচ্ছ পিয়াইন নদী, পাথরের পাহাড় আর সাদা পাথর — পরিবহন, দুপুরের খাবার ও গাইডসহ।' },
+    { slug:'sreemangal-jan-2027', id:'ev-sreemangal-jan27', title:'Sreemangal Tea Garden Escape', titleBn:'শ্রীমঙ্গল চা বাগান ভ্রমণ', date:'2027-01-23', dateLabel:'23 Jan 2027', place:'Sreemangal, Moulvibazar', price:2999, seats:35, img:'hero-tea-garden.webp',
+      desc:'Rolling tea gardens, Lawachara rainforest and seven-layer tea — the tea capital of Bangladesh in one beautiful day.',
+      descBn:'সবুজ চা বাগান, লাউয়াছড়া বন আর সাত রঙের চা — একদিনেই চায়ের রাজধানী।' },
+    { slug:'ratargul-lalakhal-feb-2027', id:'ev-ratargul-feb27', title:'Ratargul Swamp Forest & Lalakhal', titleBn:'রাতারগুল ও লালাখাল ভ্রমণ', date:'2027-02-13', dateLabel:'13 Feb 2027', place:'Ratargul + Lalakhal, Sylhet', price:2799, seats:30, img:'explore-ratargul.webp',
+      desc:'Boat through the only freshwater swamp forest in Bangladesh, then swim in the emerald water of Lalakhal.',
+      descBn:'বাংলাদেশের একমাত্র জলাবন রাতারগুলে নৌকা ভ্রমণ, তারপর লালাখালের সবুজ পানিতে সাঁতার।' },
+    { slug:'coxs-bazar-mar-2027', id:'ev-cox-mar27', title:"Cox's Bazar 3 Days / 2 Nights", titleBn:'কক্সবাজার ৩ দিন / ২ রাত', date:'2027-03-06', dateLabel:'6 Mar 2027', place:"Cox's Bazar", price:8999, seats:50, img:'explore-coxs-bazar.webp',
+      desc:'The world’s longest natural sea beach: hotel, breakfast, Marine Drive, Himchari and Inani included.',
+      descBn:'বিশ্বের দীর্ঘতম সমুদ্র সৈকত: হোটেল, সকালের নাস্তা, মেরিন ড্রাইভ, হিমছড়ি ও ইনানীসহ।' },
+  ];
+  return events.map((ev) => ({ params: { slug: ev.slug }, props: { ev } }));
+}
+const { ev } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<Layout title={ev.title} description={`${ev.title} — ${ev.dateLabel}, ${ev.place}. ৳${ev.price.toLocaleString('en-IN')} per person. Book online with Trip Station Sylhet.`} path={`/event/${ev.slug}`}>
+  <section class="explore-hero" data-event-page={ev.id}>
+    <img class="explore-hero-img" src={`${base}${ev.img}`} alt={ev.title} fetchpriority="high" />
+    <div class="wrap">
+      <p class="crumb"><a href={`${base}event`} data-bn="ইভেন্ট">Events</a> / <span data-bn={ev.titleBn}>{ev.title}</span></p>
+      <span class="badge hot" data-event-badge>★ <span data-bn="আসন্ন">Upcoming</span></span>
+      <h1 data-bn={ev.titleBn}>{ev.title}</h1>
+      <p class="lead" data-bn={ev.descBn}>{ev.desc}</p>
+    </div>
+  </section>
+  <section class="block"><div class="wrap">
+    <div class="grid c4">
+      <article class="card"><p class="eyebrow" data-bn="তারিখ">Date</p><h3>📅 {ev.dateLabel}</h3></article>
+      <article class="card"><p class="eyebrow" data-bn="জায়গা">Place</p><h3>📍 {ev.place}</h3></article>
+      <article class="card"><p class="eyebrow" data-bn="জনপ্রতি">Per person</p><p class="price" data-event-price>৳{ev.price.toLocaleString('en-IN')}</p></article>
+      <article class="card"><p class="eyebrow" data-bn="আসন বাকি">Seats left</p><h3 data-seats-left>{ev.seats}</h3></article>
+    </div>
+    <div class="booking-wrap" style="margin-top:2rem">
+      <h2 data-bn="এই ট্যুরটি বুক করুন">Book this tour</h2>
+      <div class="error" data-event-closed hidden style="margin-bottom:1rem"></div>
+      <BookingForm type="event" packages={[{ label: ev.title, price: ev.price }]} fixedPackage={true} eventId={ev.id} eventDate={ev.date} eventTitle={ev.title}>
+        <label data-bn="কতজন যাবেন?">How many people?</label>
+        <input name="people" type="number" min="1" max="200" value="2" data-mult />
+        <label data-bn="বিশেষ অনুরোধ (ঐচ্ছিক)">Special request (optional)</label>
+        <textarea name="note" data-bn-ph="যেমন: জানালার পাশের আসন, নিরামিষ খাবার" placeholder="e.g. window seat, vegetarian food"></textarea>
+      </BookingForm>
+      <p class="muted small" style="margin-top:1rem" data-bn="অগ্রিম পেমেন্টে বুকিং নিশ্চিত হয়, বাকিটা ট্যুরের দিন। হটলাইন: +880 1960-174034">Advance payment confirms your booking; the rest is payable on tour day. Hotline: +880 1960-174034</p>
+    </div>
+  </div></section>
+</Layout>

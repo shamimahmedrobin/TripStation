@@ -1,22 +1,22 @@
 ---
 /* Reusable polished booking form. Slot = type-specific fields.
    Props: type, packages [{label,labelBn,price}], eventSelect (bool) */
-const { type, packages = [], eventSelect = false } = Astro.props;
+const { type, packages = [], eventSelect = false, fixedPackage = false, eventId, eventDate, eventTitle } = Astro.props;
 ---
 <div class="card">
-  <form data-booking={type}>
+  <form data-booking={type} data-event-id={eventId} data-event-date={eventDate} data-event-title={eventTitle}>
     {eventSelect ? (
       <>
         <label for="evsel" data-bn="ইভেন্ট বেছে নিন">Choose event</label>
         <select id="evsel" name="eventPick" data-package data-event-select required></select>
       </>
     ) : packages.length ? (
-      <>
+      <div style={fixedPackage ? 'display:none' : undefined}>
         <label for={'pkg-' + type} data-bn="প্যাকেজ / অপশন বেছে নিন">Choose package / option</label>
         <select id={'pkg-' + type} name="packagePick" data-package>
           {packages.map((p) => <option value={p.label} data-price={p.price}>{p.label} — ৳{p.price.toLocaleString('en-IN')}</option>)}
         </select>
-      </>
+      </div>
     ) : null}
     <slot />
     <div class="row">

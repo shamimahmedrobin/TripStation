@@ -113,8 +113,9 @@
     var badge = st === 'upcoming' ? '<span class="badge hot">★ ' + L('Upcoming', 'আসন্ন') + '</span>'
       : st === 'completed' ? '<span class="badge done">' + L('Completed', 'সম্পন্ন') + '</span>'
       : '<span class="badge cancel">' + L('Cancelled', 'বাতিল') + '</span>';
+    var slugs = { 'ev-jaflong-jan27':'jaflong-sada-pathor-jan-2027', 'ev-sreemangal-jan27':'sreemangal-jan-2027', 'ev-ratargul-feb27':'ratargul-lalakhal-feb-2027', 'ev-cox-mar27':'coxs-bazar-mar-2027' };
     var cta = st === 'upcoming'
-      ? '<a class="btn small" href="' + BASE + 'booking?type=event&event=' + encodeURIComponent(ev.id) + '">' + L('Book this tour', 'বুক করুন') + '</a>'
+      ? '<a class="btn small" href="' + BASE + (slugs[ev.id] ? 'event/' + slugs[ev.id] : 'booking?type=event&event=' + encodeURIComponent(ev.id)) + '">' + L('Book this tour', 'বুক করুন') + '</a>'
       : '<span class="muted small">' + (st === 'completed' ? L('This tour has finished.', 'এই ট্যুর শেষ হয়েছে।') : L('This event was cancelled. Please contact us for a refund / new date.', 'এই ইভেন্ট বাতিল হয়েছে। রিফান্ড / নতুন তারিখের জন্য যোগাযোগ করুন।')) + '</span>';
     return '<article class="card event-card ' + st + '">' + badge +
       '<h3>' + esc(L(ev.title, ev.titleBn)) + '</h3>' +
@@ -203,6 +204,7 @@
     }
     // Date guards: no past travel dates
     form.querySelectorAll('input[type="date"]').forEach(function (d) { d.min = todayStr(); });
+    if (form.dataset.eventDate) { var dd = form.querySelector('input[name="date"]'); if (dd) { dd.value = form.dataset.eventDate; dd.readOnly = true; } }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
@@ -214,8 +216,9 @@
       var ret = form.querySelector('input[name="returnDate"]');
       if (ret && ret.value && dateVal && ret.value < dateVal) { toast(L('Return date cannot be before the departure date.', 'ফেরার তারিখ যাওয়ার তারিখের আগে হতে পারে না।')); return; }
       var evSel0 = form.querySelector('[data-event-select]');
-      if (evSel0 && evSel0.value) {
-        var evObj = db.events.find(function (x) { return x.id === evSel0.value; });
+      var fixedId = form.dataset.eventId;
+      if ((evSel0 && evSel0.value) || fixedId) {
+        var evObj = db.events.find(function (x) { return x.id === (fixedId || evSel0.value); });
         var people = parseInt((form.querySelector('input[name="people"]') || {}).value, 10) || 1;
         if (evObj && evObj.seats && bookedSeats(evObj.id) + people > evObj.seats) {
           toast(L('Not enough seats left for this event. Please call +880 1960-174034.', 'এই ইভেন্টে যথেষ্ট আসন বাকি নেই। কল করুন +880 1960-174034।')); return;
@@ -226,6 +229,7 @@
       fd.forEach(function (v, k) { if (['name', 'phone', 'email', 'date', 'payment'].indexOf(k) < 0) details[k] = v; });
       var sel = form.querySelector('[data-package]');
       if (sel) details.package = sel.selectedOptions[0].textContent.trim();
+      if (form.dataset.eventId) { details.eventId = form.dataset.eventId; details.event = (form.dataset.eventTitle || '') + ' (' + (form.dataset.eventDate || '') + ')'; }
       var evSel = form.querySelector('[data-event-select]');
       if (evSel && evSel.value) {
         var found = db.events.find(function (x) { return x.id === evSel.value; });
@@ -260,7 +264,8 @@
       sel.innerHTML = db.events.filter(function (e) { return eventState(e) === 'upcoming'; })
         .map(function (e) { return '<option value="' + esc(e.id) + '" data-price="' + e.price + '">' + esc(L(e.title, e.titleBn)) + ' — ' + fmtDate(e.date) + ' (' + taka(e.price) + ')</option>'; }).join('')
         || '<option value="" data-price="0">' + L('No upcoming events', 'কোনো আসন্ন ইভেন্ট নেই') + '</option>';
-      if (cur) sel.value = cur;
+      var wanted = cur || new URLSearchParams(location.search).get('event');
+      if (wanted) sel.value = wanted;
       sel.dispatchEvent(new Event('change'));
     });
   }
@@ -411,7 +416,24 @@
     });
   }
 
-  function renderAll() { renderEvents(); renderEmployees(); fillEventSelects(); renderAdmin(); }
+  function renderEventPage() {
+    var hero = document.querySelector('[data-event-page]'); if (!hero) return;
+    var ev = db.events.find(function (x) { return x.id === hero.dataset.eventPage; }); if (!ev) return;
+    var left = document.querySelector('[data-seats-left]');
+    if (left) left.textContent = Math.max(0, (ev.seats || 0) - bookedSeats(ev.id));
+    var price = document.querySelector('[data-event-price]');
+    if (price) price.textContent = taka(ev.price);
+    var st = eventState(ev), badge = document.querySelector('[data-event-badge]'), closed = document.querySelector('[data-event-closed]');
+    if (badge && st !== 'upcoming') { badge.className = 'badge ' + (st === 'completed' ? 'done' : 'cancel'); badge.textContent = st === 'completed' ? L('Completed', 'সম্পন্ন') : L('Cancelled', 'বাতিল'); }
+    if (closed && st !== 'upcoming') {
+      closed.hidden = false;
+      closed.textContent = st === 'completed' ? L('This tour has finished. See upcoming events for the next trip.', 'এই ট্যুর শেষ হয়েছে। পরের ট্রিপের জন্য আসন্ন ইভেন্ট দেখুন।')
+        : L('This event was cancelled. Please contact us for a refund / new date: +880 1960-174034', 'এই ইভেন্ট বাতিল হয়েছে। রিফান্ড / নতুন তারিখের জন্য যোগাযোগ করুন: +880 1960-174034');
+      var btn = document.querySelector('form[data-booking] button[type="submit"]');
+      if (btn) btn.disabled = true;
+    }
+  }
+  function renderAll() { renderEvents(); renderEmployees(); fillEventSelects(); renderAdmin(); renderEventPage(); }
   window.addEventListener('storage', function (e) { if (e.key === KEY) { db = load(); renderAll(); } });
   // Accessibility: link every label to its field
   document.querySelectorAll('label:not([for])').forEach(function (lab, i) {

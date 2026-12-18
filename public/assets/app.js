@@ -10,14 +10,13 @@
   try { if (sessionStorage.getItem('ts-lang') === 'bn') lang = 'bn'; } catch (e) {}
 
   var SEED = {
-    seedVersion: 2,
+    seedVersion: 3,
     events: [
       { id: 'ev-jaflong-jan27', title: 'Jaflong & Sada Pathor Day Tour', titleBn: 'জাফলং ও সাদা পাথর ডে ট্যুর', date: '2027-01-09', place: 'Jaflong + Sada Pathor, Sylhet', price: 2499, seats: 40, status: 'active', desc: 'Crystal-clear Piyain river, stone hills and the white stones of Sada Pathor — with transport, lunch and guide included.', descBn: 'স্বচ্ছ পিয়াইন নদী, পাথরের পাহাড় আর সাদা পাথর — পরিবহন, দুপুরের খাবার ও গাইডসহ।' },
       { id: 'ev-sreemangal-jan27', title: 'Sreemangal Tea Garden Escape', titleBn: 'শ্রীমঙ্গল চা বাগান ভ্রমণ', date: '2027-01-23', place: 'Sreemangal, Moulvibazar', price: 2999, seats: 35, status: 'active', desc: 'Rolling tea gardens, Lawachara rainforest and seven-layer tea — the tea capital of Bangladesh in one beautiful day.', descBn: 'সবুজ চা বাগান, লাউয়াছড়া বন আর সাত রঙের চা — একদিনেই চায়ের রাজধানী।' },
       { id: 'ev-ratargul-feb27', title: 'Ratargul Swamp Forest & Lalakhal', titleBn: 'রাতারগুল ও লালাখাল ভ্রমণ', date: '2027-02-13', place: 'Ratargul + Lalakhal, Sylhet', price: 2799, seats: 30, status: 'active', desc: 'Boat through the only freshwater swamp forest in Bangladesh, then swim in the emerald water of Lalakhal.', descBn: 'বাংলাদেশের একমাত্র জলাবন রাতারগুলে নৌকা ভ্রমণ, তারপর লালাখালের সবুজ পানিতে সাঁতার।' },
       { id: 'ev-cox-mar27', title: "Cox's Bazar 3 Days / 2 Nights", titleBn: 'কক্সবাজার ৩ দিন / ২ রাত', date: '2027-03-06', place: "Cox's Bazar", price: 8999, seats: 50, status: 'active', desc: 'The world\u2019s longest natural sea beach: hotel, breakfast, Marine Drive, Himchari and Inani included.', descBn: 'বিশ্বের দীর্ঘতম সমুদ্র সৈকত: হোটেল, সকালের নাস্তা, মেরিন ড্রাইভ, হিমছড়ি ও ইনানীসহ।' },
-      { id: 'ev-shapla-dec26', title: 'Shapla Bil Sunrise Trip', titleBn: 'শাপলা বিল সূর্যোদয় ভ্রমণ', date: '2026-12-05', place: 'Shapla Bil, Sylhet', price: 1499, seats: 25, status: 'active', desc: 'A dawn boat ride over a lake covered in red water lilies.', descBn: 'লাল শাপলায় ঢাকা বিলে ভোরের নৌকা ভ্রমণ।' },
-      { id: 'ev-winter-dec26', title: 'Winter Picnic — Example Cancelled Event', titleBn: 'শীতকালীন পিকনিক — বাতিলের উদাহরণ', date: '2026-12-20', place: 'Sylhet', price: 1999, seats: 60, status: 'cancelled', desc: 'Example only: shows how a suddenly cancelled event appears. Admin can restore or delete it.', descBn: 'শুধু উদাহরণ: হঠাৎ বাতিল হওয়া ইভেন্ট এভাবে দেখায়। অ্যাডমিন থেকে ফেরত আনা বা মুছে ফেলা যাবে।' }
+      { id: 'ev-shapla-dec26', title: 'Shapla Bil Sunrise Trip', titleBn: 'শাপলা বিল সূর্যোদয় ভ্রমণ', date: '2026-12-05', place: 'Shapla Bil, Sylhet', price: 1499, seats: 25, status: 'active', desc: 'A dawn boat ride over a lake covered in red water lilies.', descBn: 'লাল শাপলায় ঢাকা বিলে ভোরের নৌকা ভ্রমণ।' }
     ],
     employees: [
       { id: 'TS-001', name: 'Sazzadur Rahman Shihab', role: 'Event Team', blood: 'B+', phone: '+880 1302-937127', validity: '2027-12-31', hidden: false }
